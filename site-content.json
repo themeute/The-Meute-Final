@@ -19,6 +19,24 @@
       "src": "m-mxrpit64edhm.png",
       "alt": "",
       "position": "top"
+    },
+    {
+      "id": "blk-mxrplzhbmbu3",
+      "screen": "s-symboles-anneaux",
+      "title": "Le Blason Officiel",
+      "body": "Armoiries protectrices de l'organisation. L'écu bleu nuit bordé d'or incarne la noblesse d'âme et le bouclier fraternel ; le chef porte la croix de foi chrétienne, le cœur porte le Loup vigilant, et le listel proclame les quatre piliers immuables de l'Ordre.",
+      "src": "m-mxrplzhdjq6z.jpg",
+      "alt": "",
+      "position": "top"
+    },
+    {
+      "id": "blk-mxrpmsrylzuw",
+      "screen": "s-symboles-anneaux",
+      "title": "Le Drapeau & Étendard",
+      "body": "Bannière cérémonielle déployée lors des assemblées plénières, cérémonies de prestation de serment et remises d'anneaux. Le pal noir à la hampe évoque la rigueur et le silence, tandis que le champ bleu nuit frappé du Sceau d'or proclame le rayonnement souverain de la Meute.",
+      "src": "m-mxrpmsryr9cd.jpg",
+      "alt": "",
+      "position": "top"
     }
   ],
   "images": {}
