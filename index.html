@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Meute</title>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="icon" type="image/png" href="favicon-32.png"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="The Meute"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <script src="config.js"></script>
+  <meta name="theme-color" content="#0B0B0B"/>
+  <!-- Google Fonts : Cinzel (Titres nobles) & Inter (Corps de texte épuré) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            meute: {
+              black: '#0B0B0B',
+              navy: '#0B1F44',
+              navyHover: '#0F2754',
+              gold: '#D4AF37',
+              goldLight: '#E8CC6B',
+              silver: '#C0C0C0',
+              offwhite: '#EAEAEA',
+            }
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ==========================================================================
+       IDENTITÉ VISUELLE & RÈGLES TYPOGRAPHIQUES IMPÉRATIVES — THE MEUTE
+       ========================================================================== */
+    :root {
+      --bg-black: #0B0B0B;
+      --bg-navy: #0B1F44;
+      --bg-navy-hover: #0F2754;
+      --accent-gold: #D4AF37;
+      --text-silver: #C0C0C0;
+      --text-offwhite: #EAEAEA;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-offwhite);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Règle typographique impérative : Tous les paragraphes, articles, descriptions
+       et blocs de texte éditorial doivent être systématiquement justifiés */
+    p,
+    .editorial-text,
+    .article-body,
+    .justified-block,
+    .ai-msg-bubble {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    /* Exceptions explicites uniquement pour les éléments courts d'interface / badges / titres */
+    .no-justify {
+      text-align: center !important;
+    }
+    .no-justify-left {
+      text-align: left !important;
+    }
+    .ai-user-bubble {
+      text-align: left !important;
+    }
+
+    /* Surfaces institutionnelles Bleu Nuit & Filets Or */
+    .surface-navy {
+      background-color: var(--bg-navy);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .surface-navy:hover {
+      background-color: var(--bg-navy-hover);
+      border-color: rgba(212, 175, 55, 0.75);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.75), 0 0 20px rgba(212, 175, 55, 0.12);
+    }
+
+    .surface-obsidian {
+      background: linear-gradient(180deg, rgba(11, 31, 68, 0.45) 0%, rgba(11, 11, 11, 0.95) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.75) 50%, transparent 100%);
+    }
+
+    /* Animation subtile du Sceau Monumental */
+    @keyframes pulseSeal {
+      0%, 100% {
+        filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.25));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 26px rgba(212, 175, 55, 0.45));
+        transform: scale(1.015);
+      }
+    }
+
+    .seal-animate {
+      animation: pulseSeal 6s ease-in-out infinite;
+    }
+
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .ring-rotate {
+      transform-origin: 150px 150px;
+      animation: slowRotate 90s linear infinite;
+    }
+
+    /* Onglets actifs */
+    .tab-btn.active {
+      background-color: #D4AF37;
+      color: #0B0B0B;
+      font-weight: 700;
+      border-color: #D4AF37;
+    }
+
+    .ring-btn.active {
+      background-color: #0F2754;
+      border-color: #D4AF37;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Mode Lecture Solennelle pour le Serment */
+    .solemn-mode-overlay {
+      background: radial-gradient(circle at center, #0B1F44 0%, #0B0B0B 85%);
+    }
+
+    /* Scrollbar élégante */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0B1F44;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0B0B0B;z-index:41}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(11,11,11,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,.3);height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.screen{display:none}.screen.on{display:block}
+.screen section{padding-top:1.5rem!important;padding-bottom:2.5rem!important}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(11,31,68,.98);border-top:1px solid rgba(212,175,55,.45);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#C0C0C0;padding:4px 0;letter-spacing:.04em}
+.bnav button.on{color:#D4AF37}
+.bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bnav .big{transform:translateY(-10px)}
+.bnav .big span.ic{width:46px;height:46px;border-radius:50%;background:#0B1F44;border:1.5px solid #D4AF37;display:flex;align-items:center;justify-content:center;color:#D4AF37;box-shadow:0 0 16px rgba(212,175,55,.3)}
+.msg{max-width:90%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.msg.u{margin-left:auto;background:#D4AF37;color:#0B0B0B;text-align:left}
+.msg.m{background:#0B1F44;border:1px solid rgba(212,175,55,.35)}
+.msg .lbl{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#D4AF37;margin-bottom:4px;font-weight:600}
+.lform{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:#0B0B0B;padding:8px 0}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.sheet-bg.on{display:flex}
+</style>
+<style>
+.hero-logo{position:relative;width:min(76vw,300px);aspect-ratio:1/1;margin:0 auto 1.5rem}
+.hero-logo .halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.38) 0%,rgba(212,175,55,0) 66%);filter:blur(14px);animation:halo 4.6s ease-in-out infinite}
+.hero-logo img{position:relative;display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;animation:logoIn 1.5s cubic-bezier(.2,.8,.2,1) both,logoFloat 6s ease-in-out 1.5s infinite,logoGlint 5s ease-in-out 2s infinite}
+@keyframes logoIn{from{opacity:0;transform:scale(.82) translateY(14px);filter:brightness(.4)}to{opacity:1;transform:none;filter:brightness(1)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes logoGlint{0%,100%{filter:brightness(1)}45%{filter:brightness(1.22) saturate(1.1)}}
+@keyframes halo{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hero-logo *{animation:none!important}}
+</style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-[#0B0B0B]">
+<div id="portal-gate" class="fixed inset-0 z-50 bg-[#0B0B0B]/95 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-2xl p-6 bg-[#0B1F44] border border-[#D4AF37]/60 shadow-2xl space-y-5">
+    <div class="text-center space-y-2">
+      <img src="logo-96.png" alt="The Meute" class="w-14 h-14 rounded-full mx-auto border border-[#D4AF37]"/>
+      <div class="font-serif text-xl font-bold tracking-[.2em] text-[#D4AF37]">THE MEUTE</div>
+      <div class="text-xs text-[#C0C0C0]">Choisis ton mode d’entrée</div>
+    </div>
+    <div class="space-y-3">
+      <button id="gate-guest-btn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-[#0B0B0B] border border-[#D4AF37]/50 text-[#EAEAEA] font-semibold text-xs uppercase tracking-wider hover:border-[#D4AF37]">Entrée en tant qu’invité</button>
+      <button id="gate-member-toggle" type="button" class="w-full py-3.5 px-4 rounded-xl bg-[#D4AF37] text-[#0B0B0B] font-bold text-xs uppercase tracking-wider">Entrée en tant que membre</button>
+    </div>
+    <div id="gate-member-box" class="space-y-2.5 pt-2 border-t border-[#D4AF37]/25">
+      <input id="gate-member-code" autocomplete="off" placeholder="Code membre (ex. TM-2026-4M9R-0001-A)" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/50 text-sm text-[#EAEAEA]"/>
+      <button id="gate-member-submit" type="button" class="w-full py-2.5 rounded-lg bg-[#D4AF37] text-[#0B0B0B] font-bold text-xs uppercase tracking-wider">Valider mon code</button>
+    </div>
+    <div id="gate-msg" class="text-xs text-[#D4AF37] text-center min-h-[1rem]"></div>
+  </div>
+</div>
+
+<header class="topbar"><div class="flex items-center gap-2"><img src="logo-96.png" alt="" width="30" height="30" class="rounded-full"><span class="font-serif text-[#D4AF37] font-bold tracking-[.2em] text-sm">THE MEUTE</span></div><div class="flex items-center gap-2"><div id="ttl" class="text-xs text-[#C0C0C0] tracking-wider uppercase"></div><button type="button" id="session-switch-btn" class="px-2.5 py-1 rounded-lg bg-[#0B1F44] border border-[#D4AF37]/60 text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] transition">Switch</button></div></header><div id="mobile-menu-btn" hidden></div><div id="mobile-menu" hidden></div>
+<div class="screen" id="s-accueil" data-title="Accueil"><section id="accueil" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+    <!-- Arrière-plan architectural subtil -->
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 22%, rgba(11, 31, 68, 0.65) 0%, rgba(11, 11, 11, 1) 72%);"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-center">
+        <!-- Badge Édition -->
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#0B1F44] border border-[#D4AF37]/50 mb-8">
+          <span class="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-[#D4AF37]">Portail Institutionnel Officiel — Version 1.1</span>
+        </div>
+
+        <!-- SCEAU MONUMENTAL SVG HAUTE PRÉCISION -->
+        <div class="hero-logo"><div class="halo"></div><img src="logo-shield.jpg" alt="Blason de The Meute" width="720" height="720"/></div>
+
+        <!-- Titre & Devise -->
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[0.2em] text-[#D4AF37] no-justify mb-4">
+          THE MEUTE
+        </h1>
+        <p class="font-serif text-sm sm:text-base lg:text-lg tracking-[0.28em] text-[#C0C0C0] uppercase no-justify mb-8">
+          UNITÉ &bull; LOYAUTÉ &bull; DISCIPLINE &bull; HONNEUR
+        </p>
+
+        <!-- Citation Fondatrice -->
+        <div class="max-w-3xl w-full surface-navy rounded-xl px-6 py-6 sm:px-10 sm:py-8 mb-12 relative">
+          <div class="text-[#D4AF37] font-serif text-3xl leading-none mb-2 no-justify">&ldquo;</div>
+          <blockquote class="font-serif text-lg sm:text-xl lg:text-2xl text-[#EAEAEA] italic leading-relaxed no-justify">
+            Nous ne cherchons pas à être craints. Nous cherchons à être dignes.
+          </blockquote>
+          <div class="mt-4 flex items-center justify-center space-x-3">
+            <span class="w-8 h-[1px] bg-[#D4AF37]/60"></span>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">Maxime Fondatrice — Préambule Constitutionnel</span>
+            <span class="w-8 h-[1px] bg-[#D4AF37]/60"></span>
+          </div>
+        </div>
+
+        <!-- Boutons d'action rapide -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
+          <a href="#textes-fondateurs" class="px-6 py-3.5 rounded-lg bg-[#D4AF37] text-[#0B0B0B] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#E8CC6B] transition shadow-lg">
+            Consulter les Textes Fondateurs
+          </a>
+          <a href="#candidature" class="px-6 py-3.5 rounded-lg bg-[#0B1F44] text-[#D4AF37] border border-[#D4AF37]/60 font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#0F2754] transition">
+            Déclaration de Candidature
+          </a>
+        </div>
+      </div>
+
+      <!-- IDENTITÉ INSTITUTIONNELLE (Articles 1, 2, 2 bis & 3) -->
+      <div id="identite" class="pt-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#D4AF37] block mb-2">Livre I — Fondements Institutionnels</span>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#EAEAEA] no-justify-left">
+            Identité, Souveraineté Spirituelle &amp; Principes
+          </h2>
+          <div class="gold-divider mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <!-- Article 1 & Article 2 -->
+          <article class="surface-navy rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded bg-[#0B0B0B] border border-[#D4AF37]/40 text-xs font-bold tracking-wider text-[#D4AF37] uppercase">Articles 1 &amp; 2</span>
+                <span class="text-xs text-[#C0C0C0] font-mono">CONSTITUTION V1.1</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-[#D4AF37] mb-4 no-justify-left">Nature &amp; Vocation de l'Organisation</h3>
+              <p class="text-sm sm:text-base text-[#EAEAEA] leading-relaxed mb-4">
+                <strong>Article 1 — Dénomination et nature :</strong> « The Meute » est une organisation fraternelle, structurée et souveraine, fondée sur la solidarité active, l'élévation morale et la discipline collective. Elle rassemble des femmes et des hommes unis par une exigence commune d'intégrité, d'entraide mutuelle et de responsabilité envers leurs pairs ainsi qu'envers la société.
+              </p>
+              <p class="text-sm sm:text-base text-[#C0C0C0] leading-relaxed">
+                <strong>Article 2 — Objet et mission :</strong> L'organisation a pour vocation de forger des caractères droits, de développer les compétences intellectuelles, professionnelles et humaines de ses membres, d'accompagner chaque membre dans les épreuves comme dans l'accomplissement de projets d'intérêt collectif, et de perpétuer une culture d'honneur fondée sur l'exemple plutôt que sur l'ostentation.
+              </p>
+            </div>
+          </article>
+
+          <!-- Article 2 bis — Fondement Spirituel Chrétien (Avenant n°01) -->
+          <article class="surface-navy rounded-xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded bg-[#D4AF37] text-xs font-bold tracking-wider text-[#0B0B0B] uppercase">Article 2 bis &bull; Avenant n° 01</span>
+                <span class="text-xs text-[#D4AF37] font-mono">FONDEMENT SPIRITUEL</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-[#D4AF37] mb-4 no-justify-left">Fondement Spirituel Chrétien</h3>
+              <p class="text-sm sm:text-base text-[#EAEAEA] leading-relaxed mb-4">
+                <strong>Confession fondatrice :</strong> The Meute reconnaît publiquement et statutairement son ancrage spirituel chrétien. L'organisation confesse <strong>Jésus-Christ comme seul Seigneur et seul Dieu</strong>, source ultime de vérité, de justice, de grâce et de fraternité véritable. Toute autorité exercée au sein de The Meute demeure soumise à cette exigence morale supérieure d'humilité, de service et de droiture.
+              </p>
+              <p class="text-sm sm:text-base text-[#C0C0C0] leading-relaxed">
+                <strong>Respect de la conscience et clarté d'adhésion :</strong> Ce fondement spirituel constitue le socle identitaire intangible de l'institution. Nul ne peut être contraint dans sa conscience ; toutefois, tout candidat sollicitant son admission reconnaît pleinement ce caractère chrétien et s'engage à en respecter l'esprit, les symboles et les pratiques fraternelles en toute loyauté.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Article 3 : Principes Fondamentaux, Vision, Mission, Philosophie -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="surface-obsidian rounded-xl p-6">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-2">Article 3.1 &bull; Vision</div>
+            <h4 class="font-serif text-lg font-bold text-[#EAEAEA] mb-3 no-justify-left">Une Fraternité d'Excellence</h4>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              Ériger une communauté de référence où la parole donnée vaut serment, où la force individuelle est mise au service de la protection du collectif, et où chaque membre progresse vers la maîtrise de soi et l'accomplissement de sa vocation.
+            </p>
+          </div>
+          <div class="surface-obsidian rounded-xl p-6">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-2">Article 3.2 &bull; Mission</div>
+            <h4 class="font-serif text-lg font-bold text-[#EAEAEA] mb-3 no-justify-left">Élever, Protéger, Bâtir</h4>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              Structurer l'entraide concrète entre membres, transmettre le savoir par des travaux mensuels rigoureux, exécuter des chantiers collectifs trimestriels à fort impact et veiller à la dignité matérielle et morale de chaque foyer de la Meute.
+            </p>
+          </div>
+          <div class="surface-obsidian rounded-xl p-6">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-2">Article 3.3 &bull; Philosophie</div>
+            <h4 class="font-serif text-lg font-bold text-[#EAEAEA] mb-3 no-justify-left">L'Éthique du Loup</h4>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              Le loup tire sa puissance de la cohésion de sa meute, jamais de la tyrannie. L'autorité est un fardeau de service, la discipline est librement consentie, et la discrétion est le bouclier qui préserve l'œuvre des vanités extérieures.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+<div class="screen" id="s-textes-fondateurs" data-title="Textes Fondateurs"><section id="textes-fondateurs" class="py-20 border-t border-[#D4AF37]/20 bg-[#0B0B0B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#D4AF37] block mb-2">Corpus Normatif — Édition 1.1</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#EAEAEA] no-justify-left">
+          Les Textes Fondateurs de The Meute
+        </h2>
+        <p class="text-sm sm:text-base text-[#C0C0C0] mt-3 max-w-4xl">
+          L'architecture juridique et morale de The Meute repose sur une hiérarchie normative stricte intégrant l'Avenant d'amendements n° 01 (Version 1.1). Utilisez les onglets ci-dessous ou le filtre de recherche pour consulter les dispositions constitutionnelles, les 26 articles de la Charte et les règles financières et spirituelles du Règlement Intérieur.
+        </p>
+        <div class="gold-divider mt-5"></div>
+      </div>
+
+      <!-- Barre de contrôle : Onglets + Recherche -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" data-tab="constitution" class="tab-btn active px-4 py-2.5 rounded-lg border border-[#D4AF37]/50 text-xs sm:text-sm uppercase tracking-wider transition">
+            1. La Constitution (V1.1)
+          </button>
+          <button type="button" data-tab="charte" class="tab-btn px-4 py-2.5 rounded-lg bg-[#0B1F44] text-[#EAEAEA] border border-[#D4AF37]/40 text-xs sm:text-sm uppercase tracking-wider hover:border-[#D4AF37] transition">
+            2. La Charte (26 Articles)
+          </button>
+          <button type="button" data-tab="reglement" class="tab-btn px-4 py-2.5 rounded-lg bg-[#0B1F44] text-[#EAEAEA] border border-[#D4AF37]/40 text-xs sm:text-sm uppercase tracking-wider hover:border-[#D4AF37] transition">
+            3. Règlement &amp; Avenant n° 01
+          </button>
+        </div>
+
+        <!-- Recherche instantanée dans les articles -->
+        <div class="relative w-full lg:w-80">
+          <input id="text-search" type="text" placeholder="Rechercher un article, mot-clé..." class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#0B1F44] border border-[#D4AF37]/40 text-sm text-[#EAEAEA] placeholder-[#C0C0C0]/60 focus:outline-none focus:border-[#D4AF37]" />
+          <svg class="w-4 h-4 text-[#D4AF37] absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- CONTENU ONGLET 1 : CONSTITUTION -->
+      <div id="panel-constitution" class="tab-panel space-y-6">
+        <!-- Préambule & Hiérarchie des normes -->
+        <div class="surface-navy rounded-xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-serif text-xl font-bold text-[#D4AF37] no-justify-left">Préambule &amp; Hiérarchie des Textes</h3>
+            <span class="text-xs px-3 py-1 rounded bg-[#0B0B0B] text-[#C0C0C0] border border-[#D4AF37]/30">Norme Suprême</span>
+          </div>
+          <p class="text-sm sm:text-base text-[#EAEAEA] leading-relaxed mb-4">
+            <strong>Préambule :</strong> Conscients que toute communauté durable exige un ordre juste, des règles claires et une fidélité sans faille aux principes qui l'ont fait naître, les fondateurs et membres de The Meute adoptent la présente Constitution. Placée sous la seigneurie de Jésus-Christ, elle garantit la dignité de chaque membre, encadre l'exercice de l'autorité et assure la pérennité de l'institution face aux épreuves du temps.
+          </p>
+          <p class="text-sm sm:text-base text-[#C0C0C0] leading-relaxed">
+            <strong>Hiérarchie normative :</strong> L'ordre juridique interne s'établit strictement comme suit : (1) La Constitution et ses Avenants constitutionnels ; (2) La Charte de The Meute ; (3) Le Code du Loup ; (4) Le Règlement Intérieur et le Manuel Institutionnel ; (5) Les Résolutions Opérationnelles du Conseil et décisions exécutives de l'Alpha. Aucune norme inférieure ne peut déroger à une norme supérieure.
+          </p>
+        </div>
+
+        <!-- Grille des Articles Constitutionnels clés -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="searchable-card surface-obsidian rounded-xl p-6">
+            <span class="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">Article 4 — Liberté et Retrait Volontaire</span>
+            <h4 class="font-serif text-lg font-bold text-[#EAEAEA] mt-1 mb-3 no-justify-left">Adhésion Libre &amp; Droit de Retrait</h4>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              Nul n'entre dans The Meute par contrainte et nul n'y est retenu contre sa volonté. Tout membre dispose du droit inaliénable de se retirer librement de l'organisation sur simple notification écrite adressée au Secrétariat général, sous réserve de restituer les insignes institutionnels demeurant propriété morale de l'Ordre et de demeurer tenu au devoir de confidentialité.
+            </p>
+          </div>
+
+          <div class="searchable-card surface-obsidian rounded-xl p-6">
+            <span class="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">Article 5 — Égalité de Dignité</span>
+            <h4 class="font-serif text-lg font-bold text-[#EAEAEA] mt-1 mb-3 no-justify-left">Fraternité sans Privilège de Naissance</h4>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              Tous les membres de The Meute jouissent d'une égale dignité morale et d'une égale protection institutionnelle, sans distinction d'origine sociale, de condition matérielle ou de parcours antérieur. Les fonctions et titres confèrent des responsabilités accrues et des devoirs plus exigeants, jamais une supériorité humaine sur un pair.
+            </p>
+          </div>
+
+          <div class="searchable-card surface-obsidian rounded-xl p-6">
+            <span class="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">Article 53 — Candidature Volontaire &amp; Critère Statutaire</span>
+            <h4 class="font-serif text-lg font-bold text-[#EAEAEA] mt-1 mb-3 no-justify-left">Conditions d'Admission &amp; Exclusivité Fraternelle</h4>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              L'admission s'effectue exclusivement sur candidature volontaire, parrainage ou invitation officielle, après vérification de l'honorabilité et adhésion expresse aux textes fondateurs ainsi qu'à l'Article 2 bis. Tout candidat appartenant à une autre organisation fraternelle, initiatique ou concurrente doit la déclarer loyalement et dispose d'un délai impératif de trente (30) jours pour régulariser sa situation afin de garantir l'exclusivité d'allégeance.
+            </p>
+          </div>
+
+          <div class="searchable-card surface-obsidian rounded-xl p-6">
+            <span class="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">Article 87 — Le Code du Loup</span>
+            <h4 class="font-serif text-lg font-bold text-[#EAEAEA] mt-1 mb-3 no-justify-left">Force Obligatoire des Douze Principes</h4>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              Les douze principes composant le Code du Loup ont valeur constitutionnelle morale. Ils constituent le référentiel quotidien d'évaluation du comportement de chaque Loup, Louve et Novice. Toute violation grave et délibérée du Code du Loup engage la responsabilité disciplinaire du membre devant le Conseiller éthique et le Conseil.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENU ONGLET 2 : LA CHARTE (26 ARTICLES PAR THÉMATIQUES) -->
+      <div id="panel-charte" class="tab-panel hidden space-y-8">
+        <!-- Filtre thématique Charte -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-charte-filter="all" class="charte-filter-btn px-3.5 py-1.5 rounded bg-[#D4AF37] text-[#0B0B0B] text-xs font-bold uppercase tracking-wider">Tous les articles (1–26)</button>
+          <button type="button" data-charte-filter="valeurs" class="charte-filter-btn px-3.5 py-1.5 rounded bg-[#0B1F44] text-[#C0C0C0] border border-[#D4AF37]/30 text-xs font-semibold uppercase tracking-wider hover:text-[#D4AF37]">I. Valeurs &amp; Conduite (Art. 1–15)</button>
+          <button type="button" data-charte-filter="autorite" class="charte-filter-btn px-3.5 py-1.5 rounded bg-[#0B1F44] text-[#C0C0C0] border border-[#D4AF37]/30 text-xs font-semibold uppercase tracking-wider hover:text-[#D4AF37]">II. L'Alpha &amp; Limites de l'Autorité (Art. 16–18)</button>
+          <button type="button" data-charte-filter="continuite" class="charte-filter-btn px-3.5 py-1.5 rounded bg-[#0B1F44] text-[#C0C0C0] border border-[#D4AF37]/30 text-xs font-semibold uppercase tracking-wider hover:text-[#D4AF37]">III. Continuité &amp; Manquements (Art. 19–26)</button>
+        </div>
+
+        <div id="charte-articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Injecté dynamiquement via JS pour garantir l'intégralité des 26 articles sans omission -->
+        </div>
+      </div>
+
+      <!-- CONTENU ONGLET 3 : RÈGLEMENT INTÉRIEUR & AVENANT N°01 -->
+      <div id="panel-reglement" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Article 1 bis -->
+          <div class="searchable-card surface-navy rounded-xl p-6 sm:p-7">
+            <span class="px-2.5 py-1 rounded bg-[#D4AF37] text-[#0B0B0B] text-xs font-bold uppercase">Article 1 bis &bull; V1.1</span>
+            <h3 class="font-serif text-lg font-bold text-[#D4AF37] mt-3 mb-3 no-justify-left">Engagement Spirituel &amp; Liberté de Conscience</h3>
+            <p class="text-sm text-[#EAEAEA] leading-relaxed mb-3">
+              Conformément à l'Article 2 bis de la Constitution, les réunions solennelles et travaux de The Meute s'ouvrent dans le recueillement et la reconnaissance de Jésus-Christ comme Seigneur. Chaque membre honore cette identité chrétienne par une conduite irréprochable, le respect mutuel et la bienveillance active.
+            </p>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              La liberté intérieure de cheminement spirituel est protégée contre toute pression abusive, tout fanatisme ou toute instrumentalisation personnelle de la foi au sein de l'organisation.
+            </p>
+          </div>
+
+          <!-- Article 24 Confidentialité -->
+          <div class="searchable-card surface-navy rounded-xl p-6 sm:p-7">
+            <span class="px-2.5 py-1 rounded bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/40 text-xs font-bold uppercase">Article 24 &bull; Règlement</span>
+            <h3 class="font-serif text-lg font-bold text-[#D4AF37] mt-3 mb-3 no-justify-left">Devoir Absolu de Confidentialité</h3>
+            <p class="text-sm text-[#EAEAEA] leading-relaxed mb-3">
+              Les délibérations internes, l'identité des membres en dehors des cadres officiellement autorisés, les dispositifs d'entraide financière et les documents classifiés demeurent strictement confidentiels.
+            </p>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              La discrétion n'est pas le secret occulte : elle est la pudeur institutionnelle qui protège la dignité des bénéficiaires de la solidarité et préserve la sérénité des travaux de la Meute.
+            </p>
+          </div>
+
+          <!-- Cadre Financier & Clé de Répartition -->
+          <div class="searchable-card surface-navy rounded-xl p-6 sm:p-7">
+            <span class="px-2.5 py-1 rounded bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/40 text-xs font-bold uppercase">Cadre Financier &bull; Trésorerie</span>
+            <h3 class="font-serif text-lg font-bold text-[#D4AF37] mt-3 mb-3 no-justify-left">Clé de Répartition Budgétaire</h3>
+            <p class="text-sm text-[#EAEAEA] leading-relaxed mb-4">
+              Chaque contribution et cotisation versée à la Trésorerie de The Meute est affectée de manière transparente et vérifiable selon la clé statutaire obligatoire suivante :
+            </p>
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-[#EAEAEA] mb-1">
+                  <span>Projets &amp; Activités Collectives</span>
+                  <span class="text-[#D4AF37]">50 %</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#0B0B0B] overflow-hidden">
+                  <div class="h-full bg-[#D4AF37]" style="width: 50%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-[#EAEAEA] mb-1">
+                  <span>Fonctionnement &amp; Insignes</span>
+                  <span class="text-[#D4AF37]">30 %</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#0B0B0B] overflow-hidden">
+                  <div class="h-full bg-[#C0C0C0]" style="width: 30%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-[#EAEAEA] mb-1">
+                  <span>Réserve de Solidarité</span>
+                  <span class="text-[#D4AF37]">20 %</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#0B0B0B] overflow-hidden">
+                  <div class="h-full bg-[#D4AF37]/70" style="width: 20%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+<div class="screen" id="s-code-serment" data-title="Code & Serment"><section id="code-serment" class="py-20 border-t border-[#D4AF37]/20" style="background: linear-gradient(180deg, #0B0B0B 0%, #0B1F44/35 50%, #0B0B0B 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#D4AF37] block mb-2">Article 87 de la Constitution</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#EAEAEA] no-justify-left">
+          Le Code du Loup &amp; Le Serment Solennel (V1.1)
+        </h2>
+        <div class="gold-divider mt-4"></div>
+      </div>
+
+      <!-- Encadré Solennel du Principe de Leadership -->
+      <div class="surface-navy rounded-2xl p-7 sm:p-10 mb-12 border-l-4 border-l-[#D4AF37] shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-4xl">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#D4AF37] block mb-2">Principe Cardinal de Leadership</span>
+            <p class="font-serif text-xl sm:text-2xl text-[#EAEAEA] font-semibold leading-snug mb-3">
+              « Une armée de loups commandée par un mouton ne sera jamais une armée de loups. »
+            </p>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              Ce principe fonde l'exigence d'exemplarité des dirigeants de The Meute : le commandement n'est légitime que lorsqu'il est porté par le courage moral, la lucidité stratégique et le sacrifice personnel de celui qui marche en tête.
+            </p>
+          </div>
+          <div class="shrink-0 flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-[#0B0B0B] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-serif font-bold text-xl">
+              XII
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grille des 12 Principes du Code du Loup -->
+      <div id="code-loup-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
+        <!-- Injecté dynamiquement par JavaScript avec les 12 principes et leurs renvois exacts -->
+      </div>
+
+      <!-- Parchemin Numérique : Serment de la Meute (V1.1) & Déclaration du Candidat -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Le Serment Révisé V1.1 -->
+        <div class="lg:col-span-7 surface-navy rounded-2xl p-7 sm:p-10 relative flex flex-col justify-between border-2 border-[#D4AF37]/60">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D4AF37]">Acte d'Intronisation</span>
+                <h3 class="font-serif text-2xl font-bold text-[#EAEAEA] no-justify-left">Le Serment de la Meute (V1.1)</h3>
+              </div>
+              <button id="open-solemn-modal" type="button" class="px-4 py-2 rounded-lg bg-[#D4AF37] text-[#0B0B0B] text-xs font-bold uppercase tracking-wider hover:bg-[#E8CC6B] transition flex items-center space-x-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span>Mode Lecture Solennelle</span>
+              </button>
+            </div>
+
+            <div id="serment-text" class="space-y-4 text-sm sm:text-base text-[#EAEAEA] leading-relaxed bg-[#0B0B0B]/60 p-6 rounded-xl border border-[#D4AF37]/30">
+              <p>
+                « Devant Dieu, reconnaissant Jésus-Christ comme seul Seigneur et seul Dieu, et en présence des membres assemblés de The Meute, moi, <span class="text-[#D4AF37] font-semibold">[Nom et Prénom]</span>, je prête librement et solennellement serment d'honneur.
+              </p>
+              <p>
+                Je jure fidélité à la Constitution, à la Charte et au Code du Loup de The Meute. Je m'engage à défendre l'unité de la Meute contre toute division, à pratiquer une loyauté sans calcul envers mes frères et sœurs d'armes, à observer la discipline librement consentie et à garder le silence sur ce qui doit demeurer protégé.
+              </p>
+              <p>
+                Je promets de ne jamais user de ma force, de mon rang ou de l'influence de la Meute pour opprimer le faible ou servir un intérêt indigne, mais de toujours agir avec justice, courage et humilité. Si je viens à manquer à ma parole, j'accepte d'en répondre devant ma conscience et devant le Conseil de l'Ordre. Ainsi m'aide Dieu. »
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between text-xs text-[#C0C0C0]">
+            <span>Prononcé lors de la remise de l'Anneau 316L</span>
+            <span class="text-[#D4AF37] font-serif">UNITÉ &bull; LOYAUTÉ &bull; DISCIPLINE &bull; HONNEUR</span>
+          </div>
+        </div>
+
+        <!-- Déclaration du Candidat -->
+        <div class="lg:col-span-5 surface-obsidian rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D4AF37]">Engagement Préalable</span>
+            <h3 class="font-serif text-xl font-bold text-[#EAEAEA] mt-1 mb-4 no-justify-left">Déclaration du Candidat</h3>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed mb-4">
+              Avant d'être admis au statut de Novice et de recevoir le bracelet de probation, tout postulant souscrit par écrit la déclaration d'intégrité suivante :
+            </p>
+            <div class="space-y-3 text-sm text-[#EAEAEA] leading-relaxed bg-[#0B1F44]/50 p-5 rounded-xl border border-[#D4AF37]/25">
+              <p>
+                « Je déclare présenter ma candidature de mon plein gré, après avoir pris connaissance de la Constitution (Version 1.1), de l'Avenant n° 01 affirmant le fondement spirituel chrétien, de la Charte et du Code du Loup.
+              </p>
+              <p>
+                Je certifie sur l'honneur avoir déclaré toute appartenance antérieure ou actuelle à une autre organisation et m'engage à régulariser ma situation dans le délai statutaire de trente (30) jours. J'accepte la période probatoire de quarante-cinq (45) jours sous la conduite d'un Loup parrain. »
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#D4AF37]/20">
+            <a href="#candidature" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#0B1F44] text-[#D4AF37] border border-[#D4AF37]/50 text-xs font-bold uppercase tracking-wider hover:bg-[#D4AF37] hover:text-[#0B0B0B] transition">
+              Remplir la Déclaration Officielle &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+<div class="screen" id="s-symboles-anneaux" data-title="Symboles & Anneaux"><section id="symboles-anneaux" class="py-20 border-t border-[#D4AF37]/20 bg-[#0B0B0B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#D4AF37] block mb-2">Héraldique &amp; Orfèvrerie Institutionnelle</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#EAEAEA] no-justify-left">
+          Emblèmes Officiels &amp; Anneaux de la Meute
+        </h2>
+        <div class="gold-divider mt-4"></div>
+      </div>
+
+      <!-- GALERIE DES 3 EMBLÈMES OFFICIELS (SCEAU, BLASON, DRAPEAU) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+        <!-- 1. LE SCEAU -->
+        <div class="surface-navy rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="aspect-square max-h-60 mx-auto mb-6 flex items-center justify-center bg-[#0B0B0B] rounded-xl p-4 border border-[#D4AF37]/30">
+              <svg viewBox="0 0 220 220" class="w-full h-full" aria-label="Illustration du Sceau de The Meute">
+                <circle cx="110" cy="110" r="102" fill="#0B1F44" stroke="#D4AF37" stroke-width="2.5" />
+                <circle cx="110" cy="110" r="93" fill="none" stroke="#D4AF37" stroke-width="0.9" stroke-dasharray="3 2" />
+                <circle cx="110" cy="110" r="70" fill="#0B0B0B" stroke="#D4AF37" stroke-width="1.8" />
+                <!-- Croix sommitale -->
+                <line x1="110" y1="46" x2="110" y2="58" stroke="#D4AF37" stroke-width="2" />
+                <line x1="105" y1="51" x2="115" y2="51" stroke="#D4AF37" stroke-width="2" />
+                <!-- Loup -->
+                <polygon points="110,62 84,86 74,66 68,104 84,136 110,166 136,136 152,104 146,66 136,86" fill="#0B1F44" stroke="#D4AF37" stroke-width="2.4" stroke-linejoin="round" />
+                <polyline points="84,86 98,96 110,90 122,96 136,86" fill="none" stroke="#C0C0C0" stroke-width="1.3" />
+                <polygon points="90,106 102,110 95,115" fill="#D4AF37" />
+                <polygon points="130,106 118,110 125,115" fill="#D4AF37" />
+                <polygon points="110,132 103,141 110,150 117,141" fill="#D4AF37" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Emblème I</span>
+            <h3 class="font-serif text-xl font-bold text-[#EAEAEA] mt-1 mb-3 no-justify-left">Le Sceau de The Meute</h3>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed mb-5">
+              Marque d'authentification suprême des actes constitutionnels, décrets de l'Alpha et récépissés officiels. Le cercle double symbolise la cohésion impénétrable de la communauté, tandis que l'effigie géométrique du loup surmontée de la croix atteste la vigilance placée sous l'autorité du Christ.
+            </p>
+          </div>
+          <a href="https://drive.google.com/file/d/1HhyXEJxJwYGm6mAc4814n7sCfnMx9qEU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/50 text-xs font-semibold uppercase tracking-wider hover:bg-[#D4AF37] hover:text-[#0B0B0B] transition">
+            Ouvrir le Visuel Original (Drive) &#8599;
+          </a>
+        </div>
+
+        <!-- 2. LE BLASON -->
+        <div class="surface-navy rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="aspect-square max-h-60 mx-auto mb-6 flex items-center justify-center bg-[#0B0B0B] rounded-xl p-4 border border-[#D4AF37]/30">
+              <svg viewBox="0 0 220 220" class="w-full h-full" aria-label="Illustration du Blason Officiel de The Meute">
+                <!-- Écu héraldique -->
+                <path d="M 42,24 L 178,24 L 178,108 C 178,158 144,186 110,202 C 76,186 42,158 42,108 Z" fill="#0B1F44" stroke="#D4AF37" stroke-width="3.5" />
+                <path d="M 50,32 L 170,32 L 170,106 C 170,151 140,177 110,192 C 80,177 50,151 50,106 Z" fill="none" stroke="#C0C0C0" stroke-width="0.9" stroke-opacity="0.7" />
+                <!-- Chef d'azur foncé avec croix étoilée -->
+                <line x1="50" y1="62" x2="170" y2="62" stroke="#D4AF37" stroke-width="1.5" />
+                <line x1="110" y1="38" x2="110" y2="56" stroke="#D4AF37" stroke-width="2.2" />
+                <line x1="103" y1="45" x2="117" y2="45" stroke="#D4AF37" stroke-width="2.2" />
+                <!-- Loup central dans l'écu -->
+                <polygon points="110,72 86,94 78,76 73,110 88,138 110,164 132,138 147,110 142,76 134,94" fill="#0B0B0B" stroke="#D4AF37" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon points="94,112 104,115 98,120" fill="#D4AF37" />
+                <polygon points="126,112 116,115 122,120" fill="#D4AF37" />
+                <polygon points="110,136 104,144 110,152 116,144" fill="#D4AF37" />
+                <!-- Listel devise -->
+                <rect x="30" y="176" width="160" height="20" rx="3" fill="#0B0B0B" stroke="#D4AF37" stroke-width="1.4" />
+                <text x="110" y="189" text-anchor="middle" fill="#D4AF37" font-family="Cinzel, serif" font-size="7.5" font-weight="700" letter-spacing="1.2">UNITÉ • LOYAUTÉ • DISCIPLINE • HONNEUR</text>
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Emblème II</span>
+            <h3 class="font-serif text-xl font-bold text-[#EAEAEA] mt-1 mb-3 no-justify-left">Le Blason Officiel</h3>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed mb-5">
+              Armoiries protectrices de l'organisation. L'écu bleu nuit bordé d'or incarne la noblesse d'âme et le bouclier fraternel ; le chef porte la croix de foi chrétienne, le cœur porte le Loup vigilant, et le listel proclame les quatre piliers immuables de l'Ordre.
+            </p>
+          </div>
+          <a href="https://drive.google.com/file/d/1Zqi3N324gm6KMbnsGPGc3Ed8iJaYS2nR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/50 text-xs font-semibold uppercase tracking-wider hover:bg-[#D4AF37] hover:text-[#0B0B0B] transition">
+            Ouvrir le Visuel Original (Drive) &#8599;
+          </a>
+        </div>
+
+        <!-- 3. LE DRAPEAU / ÉTENDARD -->
+        <div class="surface-navy rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="aspect-square max-h-60 mx-auto mb-6 flex items-center justify-center bg-[#0B0B0B] rounded-xl p-4 border border-[#D4AF37]/30">
+              <svg viewBox="0 0 240 200" class="w-full h-full" aria-label="Illustration du Drapeau Cérémoniel de The Meute">
+                <!-- Hampe dorée -->
+                <rect x="24" y="18" width="5" height="168" rx="2" fill="#D4AF37" />
+                <polygon points="26.5,8 21,18 32,18" fill="#D4AF37" />
+                <!-- Pavillon bicoloré Noir & Bleu Nuit -->
+                <rect x="29" y="26" width="186" height="112" fill="#0B1F44" stroke="#D4AF37" stroke-width="2" />
+                <!-- Bande verticale noire à la hampe -->
+                <rect x="29" y="26" width="52" height="112" fill="#0B0B0B" />
+                <line x1="81" y1="26" x2="81" y2="138" stroke="#D4AF37" stroke-width="2" />
+                <!-- Filets dorés horizontaux -->
+                <line x1="29" y1="34" x2="215" y2="34" stroke="#D4AF37" stroke-width="0.9" stroke-opacity="0.7" />
+                <line x1="29" y1="130" x2="215" y2="130" stroke="#D4AF37" stroke-width="0.9" stroke-opacity="0.7" />
+                <!-- Sceau centré sur le champ bleu nuit -->
+                <circle cx="148" cy="82" r="34" fill="#0B0B0B" stroke="#D4AF37" stroke-width="2" />
+                <polygon points="148,57 134,71 129,60 126,80 135,96 148,111 161,96 170,80 167,60 162,71" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round" />
+                <polygon points="148,93 144,98 148,103 152,98" fill="#D4AF37" />
+                <!-- Franges dorées -->
+                <line x1="215" y1="26" x2="215" y2="138" stroke="#D4AF37" stroke-width="3" stroke-dasharray="3 2" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Emblème III</span>
+            <h3 class="font-serif text-xl font-bold text-[#EAEAEA] mt-1 mb-3 no-justify-left">Le Drapeau &amp; Étendard</h3>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed mb-5">
+              Bannière cérémonielle déployée lors des assemblées plénières, cérémonies de prestation de serment et remises d'anneaux. Le pal noir à la hampe évoque la rigueur et le silence, tandis que le champ bleu nuit frappé du Sceau d'or proclame le rayonnement souverain de la Meute.
+            </p>
+          </div>
+          <a href="https://drive.google.com/file/d/1HLDopNIBgcQnk1t8gEo5xseNmLlltuHy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/50 text-xs font-semibold uppercase tracking-wider hover:bg-[#D4AF37] hover:text-[#0B0B0B] transition">
+            Ouvrir le Visuel Original (Drive) &#8599;
+          </a>
+        </div>
+      </div>
+
+      <!-- SÉLECTEUR INTERACTIF : FICHE ORFÈVRE — LES 4 INSIGNES DE L'ANNEAU DE LA MEUTE -->
+      <div class="surface-obsidian rounded-2xl p-6 sm:p-10 border border-[#D4AF37]/45">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D4AF37]">Fiche Technique Orfèvre &bull; Acier Chirurgical 316L</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#EAEAEA] mt-1 no-justify-left">
+              Les 4 Insignes de l'Anneau de la Meute
+            </h3>
+          </div>
+          <div class="text-xs text-[#C0C0C0] bg-[#0B1F44] px-4 py-2 rounded-lg border border-[#D4AF37]/30">
+            Spécifications communes : <strong>Acier inoxydable 316L</strong> &bull; Largeur <strong>6 mm</strong> &bull; Épaisseur <strong>2,2 mm</strong>
+          </div>
+        </div>
+
+        <!-- Boutons de sélection des 4 insignes -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+          <button type="button" data-ring="alpha" class="ring-btn active p-4 rounded-xl bg-[#0B1F44] border border-[#D4AF37]/40 text-left transition">
+            <span class="block text-xs font-mono text-[#D4AF37]">01 / ALPHA</span>
+            <span class="block font-serif font-bold text-sm sm:text-base text-[#EAEAEA] mt-1">Anneau Alpha (n° 01)</span>
+            <span class="block text-[11px] text-[#C0C0C0] mt-0.5">PVD Or poli satiné</span>
+          </button>
+          <button type="button" data-ring="conseil" class="ring-btn p-4 rounded-xl bg-[#0B1F44] border border-[#D4AF37]/40 text-left transition">
+            <span class="block text-xs font-mono text-[#D4AF37]">02 / CONSEIL</span>
+            <span class="block font-serif font-bold text-sm sm:text-base text-[#EAEAEA] mt-1">Anneau Conseil</span>
+            <span class="block text-[11px] text-[#C0C0C0] mt-0.5">PVD Noir + Liseré Or</span>
+          </button>
+          <button type="button" data-ring="membre" class="ring-btn p-4 rounded-xl bg-[#0B1F44] border border-[#D4AF37]/40 text-left transition">
+            <span class="block text-xs font-mono text-[#D4AF37]">03 / MEMBRE</span>
+            <span class="block font-serif font-bold text-sm sm:text-base text-[#EAEAEA] mt-1">Anneau Membre</span>
+            <span class="block text-[11px] text-[#C0C0C0] mt-0.5">Acier 316L brossé naturel</span>
+          </button>
+          <button type="button" data-ring="recrue" class="ring-btn p-4 rounded-xl bg-[#0B1F44] border border-[#D4AF37]/40 text-left transition">
+            <span class="block text-xs font-mono text-[#D4AF37]">04 / RECRUE</span>
+            <span class="block font-serif font-bold text-sm sm:text-base text-[#EAEAEA] mt-1">Bracelet Recrue</span>
+            <span class="block text-[11px] text-[#C0C0C0] mt-0.5">Cuir noir 12 mm estampé</span>
+          </button>
+        </div>
+
+        <!-- Panneau de visualisation technique de l'insigne sélectionné -->
+        <div id="ring-detail-container" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#0B0B0B]/80 rounded-xl p-6 sm:p-8 border border-[#D4AF37]/30">
+          <!-- Schéma Orfèvre SVG dynamique -->
+          <div id="ring-svg-stage" class="lg:col-span-5 flex items-center justify-center bg-[#0B1F44]/40 rounded-xl p-6 border border-[#D4AF37]/25 min-h-[250px]">
+            <!-- Rendu SVG dynamique via JS -->
+          </div>
+
+          <!-- Fiche technique détaillée -->
+          <div id="ring-specs-stage" class="lg:col-span-7 space-y-4">
+            <!-- Rendu texte technique via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+<div class="screen" id="s-gouvernance" data-title="Gouvernance"><section id="gouvernance" class="py-20 border-t border-[#D4AF37]/20" style="background: linear-gradient(180deg, #0B0B0B 0%, #0B1F44/30 50%, #0B0B0B 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#D4AF37] block mb-2">Protocole, Architecture &amp; Action</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#EAEAEA] no-justify-left">
+          Gouvernance, Titres d'Adresse &amp; Programmes
+        </h2>
+        <div class="gold-divider mt-4"></div>
+      </div>
+
+      <!-- TITRES & FORMULES D'ADRESSE -->
+      <div class="surface-navy rounded-2xl p-6 sm:p-8 mb-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#D4AF37] no-justify-left">Protocole des Titres &amp; Formules d'Adresse</h3>
+            <p class="text-sm text-[#C0C0C0] mt-1">
+              Au sein de The Meute, les appellations civiles (« Monsieur », « Madame ») sont proscrites au profit des titres fraternels et fonctionnels, féminisés avec naturel et dignité.
+            </p>
+          </div>
+          <a href="https://drive.google.com/file/d/1FYCvKdksGiUGs0JaWHkh-7S2-YfhSyI-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-lg bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/40 text-xs font-semibold uppercase tracking-wider hover:bg-[#D4AF37] hover:text-[#0B0B0B] transition">
+            Protocole Complet (Drive) &#8599;
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#D4AF37]/40 text-xs uppercase tracking-wider text-[#D4AF37] bg-[#0B0B0B]/60">
+                <th class="py-3.5 px-4">Fonction / Statut</th>
+                <th class="py-3.5 px-4">Formule d'Adresse Directe</th>
+                <th class="py-3.5 px-4">Mention Écrite / Protocole</th>
+                <th class="py-3.5 px-4">Attributions Principales</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#D4AF37]/15 text-sm text-[#EAEAEA]">
+              <tr class="hover:bg-[#0F2754]">
+                <td class="py-3.5 px-4 font-serif font-bold text-[#D4AF37]">Alpha</td>
+                <td class="py-3.5 px-4">« Alpha » / « Mon Alpha »</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">L'Alpha de The Meute (Anneau n° 01)</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Direction générale, garant de l'unité, représentation suprême.</td>
+              </tr>
+              <tr class="hover:bg-[#0F2754]">
+                <td class="py-3.5 px-4 font-serif font-bold text-[#D4AF37]">Vice-Alpha</td>
+                <td class="py-3.5 px-4">« Vice-Alpha »</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Le/La Vice-Alpha</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Suppléance exécutive, coordination opérationnelle des Pôles.</td>
+              </tr>
+              <tr class="hover:bg-[#0F2754]">
+                <td class="py-3.5 px-4 font-serif font-bold text-[#EAEAEA]">Secrétaire Général(e)</td>
+                <td class="py-3.5 px-4">« Secrétaire général(e) »</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Le/La Secrétaire général(e)</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Garde des archives, procès-verbaux, registre des membres et sceaux.</td>
+              </tr>
+              <tr class="hover:bg-[#0F2754]">
+                <td class="py-3.5 px-4 font-serif font-bold text-[#EAEAEA]">Trésorier / Trésorière</td>
+                <td class="py-3.5 px-4">« Trésorier / Trésorière »</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Le/La Trésorier(ère)</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Gestion budgétaire (50/30/20), transparence comptable, fonds de solidarité.</td>
+              </tr>
+              <tr class="hover:bg-[#0F2754]">
+                <td class="py-3.5 px-4 font-serif font-bold text-[#EAEAEA]">Conseiller(ère) Éthique</td>
+                <td class="py-3.5 px-4">« Conseiller(ère) éthique »</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Le/La Conseiller(ère) éthique</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Veille constitutionnelle, médiation, instruction disciplinaire et garde du Code.</td>
+              </tr>
+              <tr class="hover:bg-[#0F2754]">
+                <td class="py-3.5 px-4 font-serif font-bold text-[#EAEAEA]">Bêta (Chef de Pôle)</td>
+                <td class="py-3.5 px-4">« Bêta [Nom du Pôle] »</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Bêta du Pôle [Stratégie / Solidarité...]</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Direction d'un Pôle institutionnel et membre du Conseil restreint.</td>
+              </tr>
+              <tr class="hover:bg-[#0F2754]">
+                <td class="py-3.5 px-4 font-serif font-bold text-[#D4AF37]">Loup / Louve</td>
+                <td class="py-3.5 px-4">« Loup [Prénom] » / « Louve [Prénom] »</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Loup / Louve de plein droit (Anneau 316L)</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Membre confirmé ayant prêté serment, droit de vote et parrainage.</td>
+              </tr>
+              <tr class="hover:bg-[#0F2754]">
+                <td class="py-3.5 px-4 font-serif font-bold text-[#C0C0C0]">Novice</td>
+                <td class="py-3.5 px-4">« Novice [Prénom] »</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Novice en probation (Bracelet cuir)</td>
+                <td class="py-3.5 px-4 text-[#C0C0C0]">Membre en période d'intégration de 45 jours sous tutorat d'un Loup parrain.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-5 p-4 rounded-lg bg-[#0B0B0B]/70 border border-[#D4AF37]/25">
+          <p class="text-xs sm:text-sm text-[#C0C0C0] leading-relaxed">
+            <strong class="text-[#D4AF37]">Règles d'usage &amp; Distinctions honorifiques :</strong> L'usage des titres civils extérieurs est suspendu durant les travaux afin de préserver l'égalité fraternelle (Art. 5). Les anciens dirigeants ayant achevé leur mandat dans l'honneur portent le titre honorifique d'<em>Alpha Émérite</em> ou de <em>Conseiller Émérite</em>, siégeant avec voix consultative au Conseil des Sages.
+          </p>
+        </div>
+      </div>
+
+      <!-- LES 5 PÔLES INSTITUTIONNELS -->
+      <div class="mb-14">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#EAEAEA] mb-6 no-justify-left">Les Cinq Pôles Institutionnels</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="surface-obsidian rounded-xl p-5">
+            <span class="text-xs font-mono text-[#D4AF37]">PÔLE 01</span>
+            <h4 class="font-serif text-base font-bold text-[#EAEAEA] mt-1 mb-2 no-justify-left">Direction</h4>
+            <p class="text-xs text-[#C0C0C0] leading-relaxed">
+              Pilotage exécutif assuré par l'Alpha et le Vice-Alpha, coordination générale des orientations stratégiques et maintien de la cohésion de l'Ordre.
+            </p>
+          </div>
+          <div class="surface-obsidian rounded-xl p-5">
+            <span class="text-xs font-mono text-[#D4AF37]">PÔLE 02</span>
+            <h4 class="font-serif text-base font-bold text-[#EAEAEA] mt-1 mb-2 no-justify-left">Stratégie &amp; Projets</h4>
+            <p class="text-xs text-[#C0C0C0] leading-relaxed">
+              Conception, planification et supervision des chantiers collectifs trimestriels de 90 jours ainsi que des séances mensuelles de transmission des savoirs.
+            </p>
+          </div>
+          <div class="surface-obsidian rounded-xl p-5">
+            <span class="text-xs font-mono text-[#D4AF37]">PÔLE 03</span>
+            <h4 class="font-serif text-base font-bold text-[#EAEAEA] mt-1 mb-2 no-justify-left">Recrutement &amp; Dév.</h4>
+            <p class="text-xs text-[#C0C0C0] leading-relaxed">
+              Instruction des candidatures, organisation des entretiens en binôme, désignation des Loups parrains et suivi rigoureux du parcours Novice de 45 jours.
+            </p>
+          </div>
+          <div class="surface-obsidian rounded-xl p-5">
+            <span class="text-xs font-mono text-[#D4AF37]">PÔLE 04</span>
+            <h4 class="font-serif text-base font-bold text-[#EAEAEA] mt-1 mb-2 no-justify-left">Solidarité</h4>
+            <p class="text-xs text-[#C0C0C0] leading-relaxed">
+              Gestion humanitaire et fraternelle de la réserve de solidarité (20 % du budget), soutien actif aux membres traversant une épreuve matérielle, familiale ou médicale.
+            </p>
+          </div>
+          <div class="surface-obsidian rounded-xl p-5">
+            <span class="text-xs font-mono text-[#D4AF37]">PÔLE 05</span>
+            <h4 class="font-serif text-base font-bold text-[#EAEAEA] mt-1 mb-2 no-justify-left">Archives &amp; Mémoire</h4>
+            <p class="text-xs text-[#C0C0C0] leading-relaxed">
+              Conservation des textes fondateurs, tenue du Grand Registre des membres, authentification des actes par le Sceau et transmission de l'histoire officielle de The Meute.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LES 2 PROGRAMMES PERMANENTS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Programme 1 -->
+        <div class="surface-navy rounded-2xl p-7 sm:p-8 border-t-4 border-t-[#D4AF37]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded bg-[#0B0B0B] text-[#D4AF37] text-xs font-bold uppercase tracking-wider">Programme Permanent I</span>
+            <span class="text-xs font-mono text-[#C0C0C0]">MENSUEL &bull; 75 MIN</span>
+          </div>
+          <h4 class="font-serif text-xl font-bold text-[#EAEAEA] mb-3 no-justify-left">Savoir &amp; Entraide</h4>
+          <p class="text-sm text-[#EAEAEA] leading-relaxed mb-4">
+            Chaque mois, la Meute se réunit pour une séance structurée de <strong>soixante-quinze (75) minutes</strong> dédiée à l'élévation intellectuelle, au partage d'expertise professionnelle et à la résolution collective de défis rencontrés par les membres.
+          </p>
+          <p class="text-sm text-[#C0C0C0] leading-relaxed">
+            <strong>Architecture de séance :</strong> Ouverture solennelle et recueillement (10 min) &rarr; Exposé magistral d'un Loup ou d'une Louve sur un domaine de maîtrise (25 min) &rarr; Atelier d'entraide et co-développement sur un cas concret (30 min) &rarr; Synthèse et résolutions (10 min).
+          </p>
+        </div>
+
+        <!-- Programme 2 -->
+        <div class="surface-navy rounded-2xl p-7 sm:p-8 border-t-4 border-t-[#C0C0C0]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded bg-[#0B0B0B] text-[#D4AF37] text-xs font-bold uppercase tracking-wider">Programme Permanent II</span>
+            <span class="text-xs font-mono text-[#C0C0C0]">TRIMESTRIEL &bull; 90 JOURS</span>
+          </div>
+          <h4 class="font-serif text-xl font-bold text-[#EAEAEA] mb-3 no-justify-left">Projet Collectif</h4>
+          <p class="text-sm text-[#EAEAEA] leading-relaxed mb-4">
+            Chaque trimestre, l'ensemble des Pôles converge vers l'exécution d'un <strong>chantier collectif de quatre-vingt-dix (90) jours</strong> produisant un résultat tangible, mesurable et utile à la communauté ou à la société civile.
+          </p>
+          <p class="text-sm text-[#C0C0C0] leading-relaxed">
+            <strong>Cycle trimestriel :</strong> Jours 1 à 15 : Cadrage stratégique et allocation budgétaire (50 % du fonds projets) &rarr; Jours 16 à 75 : Exécution disciplinée par escouades &rarr; Jours 76 à 90 : Livraison, audit d'impact par le Conseil et consignation aux Archives.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section></div>
+<div class="screen" id="s-integration" data-title="Intégration"><section id="integration" class="py-20 border-t border-[#D4AF37]/20 bg-[#0B0B0B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#D4AF37] block mb-2">Protocole d'Admission — Article 53</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#EAEAEA] no-justify-left">
+          Le Parcours d'Intégration en 7 Étapes
+        </h2>
+        <p class="text-sm sm:text-base text-[#C0C0C0] mt-3 max-w-4xl">
+          L'entrée au sein de The Meute obéit à un cheminement exigeant conçu pour éprouver la sincérité de la vocation, vérifier la compatibilité morale et bâtir une fraternité indissoluble avant toute prestation de serment.
+        </p>
+        <div class="gold-divider mt-4"></div>
+      </div>
+
+      <!-- FRISE CHRONOLOGIQUE DES 7 ÉTAPES -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+        <!-- Étape 1 -->
+        <div class="surface-navy rounded-xl p-6 relative">
+          <div class="w-9 h-9 rounded-full bg-[#D4AF37] text-[#0B0B0B] font-serif font-bold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-serif text-base font-bold text-[#EAEAEA] mb-2 no-justify-left">Candidature Volontaire</h3>
+          <p class="text-xs text-[#C0C0C0] leading-relaxed">
+            Dépôt officiel de la Déclaration d'Intention accompagnée de la déclaration transparente des appartenances extérieures (délai de régularisation de 30 jours le cas échéant).
+          </p>
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="surface-navy rounded-xl p-6 relative">
+          <div class="w-9 h-9 rounded-full bg-[#D4AF37] text-[#0B0B0B] font-serif font-bold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-serif text-base font-bold text-[#EAEAEA] mb-2 no-justify-left">Entretien par Binôme</h3>
+          <p class="text-xs text-[#C0C0C0] leading-relaxed">
+            Audition approfondie menée conjointement par deux membres habilités du Pôle Recrutement et du Conseil éthique afin d'évaluer l'honorabilité et la compréhension de l'Article 2 bis.
+          </p>
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="surface-navy rounded-xl p-6 relative">
+          <div class="w-9 h-9 rounded-full bg-[#D4AF37] text-[#0B0B0B] font-serif font-bold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-serif text-base font-bold text-[#EAEAEA] mb-2 no-justify-left">Admission Novice &amp; Bracelet</h3>
+          <p class="text-xs text-[#C0C0C0] leading-relaxed">
+            Validation de l'entrée en probation, signature de la Déclaration du Candidat et remise solennelle du Bracelet Recrue en cuir noir 12 mm estampé à chaud.
+          </p>
+        </div>
+
+        <!-- Étape 4 -->
+        <div class="surface-navy rounded-xl p-6 relative">
+          <div class="w-9 h-9 rounded-full bg-[#D4AF37] text-[#0B0B0B] font-serif font-bold flex items-center justify-center mb-4">04</div>
+          <h3 class="font-serif text-base font-bold text-[#EAEAEA] mb-2 no-justify-left">Intégration de 45 Jours</h3>
+          <p class="text-xs text-[#C0C0C0] leading-relaxed">
+            Période probatoire active de quarante-cinq (45) jours sous le tutorat individuel d'un Loup parrain, participation aux séances mensuelles et mise à l'épreuve de l'assiduité.
+          </p>
+        </div>
+
+        <!-- Étape 5 -->
+        <div class="surface-navy rounded-xl p-6 relative">
+          <div class="w-9 h-9 rounded-full bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37] font-serif font-bold flex items-center justify-center mb-4">05</div>
+          <h3 class="font-serif text-base font-bold text-[#EAEAEA] mb-2 no-justify-left">Prolongation Éventuelle (+15 J)</h3>
+          <p class="text-xs text-[#C0C0C0] leading-relaxed">
+            Si le Conseil ou le Loup parrain l'estime nécessaire pour parfaire l'évaluation morale ou pratique, la probation peut être prolongée d'une période unique de quinze (15) jours.
+          </p>
+        </div>
+
+        <!-- Étape 6 -->
+        <div class="surface-navy rounded-xl p-6 relative">
+          <div class="w-9 h-9 rounded-full bg-[#D4AF37] text-[#0B0B0B] font-serif font-bold flex items-center justify-center mb-4">06</div>
+          <h3 class="font-serif text-base font-bold text-[#EAEAEA] mb-2 no-justify-left">Vote de Confirmation</h3>
+          <p class="text-xs text-[#C0C0C0] leading-relaxed">
+            Délibération du Conseil réuni avec un <strong>quorum obligatoire de 75 %</strong> des membres ; l'admission définitive requiert une <strong>majorité qualifiée des 2/3 des présents</strong>.
+          </p>
+        </div>
+
+        <!-- Étape 7 -->
+        <div class="surface-navy rounded-xl p-6 relative md:col-span-2 border-2 border-[#D4AF37]/60">
+          <div class="flex items-center space-x-3 mb-3">
+            <div class="w-9 h-9 rounded-full bg-[#D4AF37] text-[#0B0B0B] font-serif font-bold flex items-center justify-center">07</div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">Consécration Fraternelle</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-[#EAEAEA] mb-2 no-justify-left">Prestation de Serment &amp; Remise de l'Anneau 316L</h3>
+          <p class="text-xs sm:text-sm text-[#C0C0C0] leading-relaxed">
+            En assemblée solennelle, le Novice prononce le Serment révisé (V1.1), restitue le bracelet de cuir et reçoit l'Anneau de la Meute en acier inoxydable 316L brossé naturel (cofinancé à 50/50), accédant ainsi pleinement au rang de Loup ou Louve de The Meute.
+          </p>
+        </div>
+      </div>
+
+      <!-- FORMULAIRE INTERACTIF DE DÉCLARATION D'INTENTION / CANDIDATURE NOVICE -->
+      <div id="candidature" class="pt-6"></div>
+<div id="candidature-old" class="pt-6 hidden">
+        <div class="surface-navy rounded-2xl p-6 sm:p-10 border border-[#D4AF37]/50 shadow-2xl">
+          <div class="max-w-3xl mb-8">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#D4AF37]">Secrétariat Général &amp; Pôle Recrutement</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#EAEAEA] mt-1 mb-3 no-justify-left">
+              Déclaration Officielle de Candidature Novice (V1.1)
+            </h3>
+            <p class="text-sm text-[#C0C0C0] leading-relaxed">
+              Ce formulaire génère votre récépissé officiel horodaté conforme à l'Article 53 de la Constitution et à l'Avenant n° 01. Une fois généré, vous pourrez copier ou télécharger votre acte pour transmission au Pôle Recrutement et Développement.
+            </p>
+          </div>
+
+          <form id="candidature-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Colonne Champs -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cand-nom" class="block text-xs font-semibold uppercase tracking-wider text-[#D4AF37] mb-1.5">Nom &amp; Prénom(s) complets *</label>
+                  <input id="cand-nom" type="text" required placeholder="Ex: Jean-Marc Valmont" class="w-full px-4 py-3 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/40 text-sm text-[#EAEAEA] focus:outline-none focus:border-[#D4AF37]" />
+                </div>
+                <div>
+                  <label for="cand-genre" class="block text-xs font-semibold uppercase tracking-wider text-[#D4AF37] mb-1.5">Titre Statutaire Visé *</label>
+                  <select id="cand-genre" class="w-full px-4 py-3 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/40 text-sm text-[#EAEAEA] focus:outline-none focus:border-[#D4AF37]">
+                    <option value="Loup">Loup (Candidat masculin)</option>
+                    <option value="Louve">Louve (Candidate féminine)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cand-contact" class="block text-xs font-semibold uppercase tracking-wider text-[#D4AF37] mb-1.5">Courriel ou Contact Sécurisé *</label>
+                  <input id="cand-contact" type="text" required placeholder="adresse@domaine.com" class="w-full px-4 py-3 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/40 text-sm text-[#EAEAEA] focus:outline-none focus:border-[#D4AF37]" />
+                </div>
+                <div>
+                  <label for="cand-pole" class="block text-xs font-semibold uppercase tracking-wider text-[#D4AF37] mb-1.5">Pôle d'affinité souhaité *</label>
+                  <select id="cand-pole" class="w-full px-4 py-3 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/40 text-sm text-[#EAEAEA] focus:outline-none focus:border-[#D4AF37]">
+                    <option value="Stratégie et Projets">Pôle Stratégie et Projets</option>
+                    <option value="Recrutement et Développement">Pôle Recrutement et Développement</option>
+                    <option value="Solidarité">Pôle Solidarité</option>
+                    <option value="Archives et Mémoire">Pôle Archives et Mémoire</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="cand-parrain" class="block text-xs font-semibold uppercase tracking-wider text-[#D4AF37] mb-1.5">Loup / Louve Parrain ou Canal d'Invitation</label>
+                <input id="cand-parrain" type="text" placeholder="Nom du parrain ou mention 'Candidature spontanée'" class="w-full px-4 py-3 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/40 text-sm text-[#EAEAEA] focus:outline-none focus:border-[#D4AF37]" />
+              </div>
+
+              <!-- Déclaration des autres appartenances (Art. 53) -->
+              <div class="p-4 rounded-xl bg-[#0B0B0B]/75 border border-[#D4AF37]/30 space-y-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">Déclaration des autres appartenances (Article 53) *</label>
+                <div class="flex flex-col sm:flex-row gap-4 text-sm text-[#EAEAEA]">
+                  <label class="inline-flex items-center space-x-2 cursor-pointer">
+                    <input type="radio" name="appartenance" value="aucune" checked class="accent-[#D4AF37]" />
+                    <span>Aucune appartenance extérieure active</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-2 cursor-pointer">
+                    <input type="radio" name="appartenance" value="autre" class="accent-[#D4AF37]" />
+                    <span>Appartenance déclarée (régularisation sous 30 jours)</span>
+                  </label>
+                </div>
+                <div id="appartenance-detail-box" class="hidden">
+                  <input id="cand-autre-org" type="text" placeholder="Précisez l'organisation concernée et votre engagement de retrait sous 30 jours..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B1F44] border border-[#D4AF37]/40 text-xs text-[#EAEAEA]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="cand-motivation" class="block text-xs font-semibold uppercase tracking-wider text-[#D4AF37] mb-1.5">Motivation &amp; Contribution à la Meute *</label>
+                <textarea id="cand-motivation" rows="3" required placeholder="Exposez sobrement les raisons de votre démarche, vos valeurs et ce que vous souhaitez apporter à la fraternité..." class="w-full px-4 py-3 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/40 text-sm text-[#EAEAEA] focus:outline-none focus:border-[#D4AF37]"></textarea>
+              </div>
+            </div>
+
+            <!-- Colonne Engagements Statutaires & Soumission -->
+            <div class="lg:col-span-5 flex flex-col justify-between bg-[#0B0B0B]/70 rounded-xl p-6 border border-[#D4AF37]/30">
+              <div class="space-y-4">
+                <h4 class="font-serif text-lg font-bold text-[#D4AF37] no-justify-left">Clauses d'Adhésion Obligatoires</h4>
+
+                <label class="flex items-start space-x-3 cursor-pointer">
+                  <input id="chk-spirituel" type="checkbox" required class="mt-1 accent-[#D4AF37] w-4 h-4 shrink-0" />
+                  <span class="text-xs text-[#EAEAEA] leading-relaxed justified-block">
+                    <strong>Adhésion à l'Article 2 bis (Avenant n° 01) :</strong> Je reconnais le fondement spirituel chrétien de The Meute confessant Jésus-Christ comme seul Seigneur et seul Dieu, et m'engage à en respecter l'esprit et les usages.
+                  </span>
+                </label>
+
+                <label class="flex items-start space-x-3 cursor-pointer">
+                  <input id="chk-textes" type="checkbox" required class="mt-1 accent-[#D4AF37] w-4 h-4 shrink-0" />
+                  <span class="text-xs text-[#EAEAEA] leading-relaxed justified-block">
+                    <strong>Acceptation du Corpus Normatif :</strong> J'adhère librement à la Constitution (V1.1), à la Charte en 26 articles, au Code du Loup et au devoir absolu de confidentialité (Art. 24).
+                  </span>
+                </label>
+
+                <label class="flex items-start space-x-3 cursor-pointer">
+                  <input id="chk-probation" type="checkbox" required class="mt-1 accent-[#D4AF37] w-4 h-4 shrink-0" />
+                  <span class="text-xs text-[#EAEAEA] leading-relaxed justified-block">
+                    <strong>Parcours Novice :</strong> J'accepte la période probatoire de 45 jours (prolongeable de 15 jours), le port du bracelet cuir de recrue et la règle de régularisation sous 30 jours en cas d'appartenance antérieure.
+                  </span>
+                </label>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-[#D4AF37]/25">
+                <button type="submit" class="w-full py-3.5 px-6 rounded-lg bg-[#D4AF37] text-[#0B0B0B] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#E8CC6B] transition shadow-lg">
+                  Générer le Récépissé Officiel
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- ZONE D'AFFICHAGE DU RÉCÉPISSÉ GÉNÉRÉ -->
+          <div id="recepisse-output" class="hidden mt-8 pt-8 border-t border-[#D4AF37]/40">
+            <div class="bg-[#0B0B0B] rounded-xl p-6 sm:p-8 border-2 border-[#D4AF37]">
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-5 border-b border-[#D4AF37]/30">
+                <div>
+                  <span class="text-xs font-mono text-[#D4AF37]">ACTE ENREGISTRÉ &bull; SECRÉTARIAT GÉNÉRAL</span>
+                  <h4 class="font-serif text-xl font-bold text-[#EAEAEA] no-justify-left">Récépissé Officiel de Déclaration de Candidature</h4>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button id="copy-recepisse-btn" type="button" class="px-4 py-2 rounded bg-[#0B1F44] text-[#D4AF37] border border-[#D4AF37]/50 text-xs font-semibold uppercase hover:bg-[#0F2754] transition">
+                    Copier le Texte
+                  </button>
+                  <button id="download-recepisse-btn" type="button" class="px-4 py-2 rounded bg-[#D4AF37] text-[#0B0B0B] text-xs font-bold uppercase hover:bg-[#E8CC6B] transition">
+                    Télécharger (.TXT)
+                  </button>
+                </div>
+              </div>
+              <pre id="recepisse-content" class="whitespace-pre-wrap font-mono text-xs sm:text-sm text-[#EAEAEA] leading-relaxed bg-[#0B1F44]/30 p-5 rounded-lg border border-[#D4AF37]/20"></pre>
+              <div id="copy-feedback" class="hidden mt-3 text-xs font-semibold text-[#D4AF37]">
+                &#10003; Récépissé copié dans le presse-papiers.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+<div class="screen" id="s-bibliotheque" data-title="Archives"><section id="bibliotheque" class="py-20 border-t border-[#D4AF37]/20" style="background: linear-gradient(180deg, #0B0B0B 0%, #0B1F44/40 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#D4AF37] block mb-2">Pôle Archives et Mémoire — Référentiel Google Drive</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#EAEAEA] no-justify-left">
+          Coffre Documentaire &amp; Archives Officielles
+        </h2>
+        <p class="text-sm sm:text-base text-[#C0C0C0] mt-3 max-w-4xl">
+          Accédez directement aux seize (16) pièces authentiques de l'Édition 1.1 conservées dans le dépôt officiel Google Drive de The Meute. Filtrez par catégorie documentaire pour consulter les PDF et visuels originaux.
+        </p>
+        <div class="gold-divider mt-4"></div>
+      </div>
+
+      <!-- Filtres catégories Drive -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-drive-cat="all" class="drive-cat-btn px-4 py-2 rounded-lg bg-[#D4AF37] text-[#0B0B0B] text-xs font-bold uppercase tracking-wider">Tous les Documents (16)</button>
+        <button type="button" data-drive-cat="fondateurs" class="drive-cat-btn px-4 py-2 rounded-lg bg-[#0B1F44] text-[#C0C0C0] border border-[#D4AF37]/35 text-xs font-semibold uppercase tracking-wider hover:text-[#D4AF37]">Textes Fondateurs (5)</button>
+        <button type="button" data-drive-cat="identite" class="drive-cat-btn px-4 py-2 rounded-lg bg-[#0B1F44] text-[#C0C0C0] border border-[#D4AF37]/35 text-xs font-semibold uppercase tracking-wider hover:text-[#D4AF37]">Identité &amp; Symboles (4)</button>
+        <button type="button" data-drive-cat="gouvernance" class="drive-cat-btn px-4 py-2 rounded-lg bg-[#0B1F44] text-[#C0C0C0] border border-[#D4AF37]/35 text-xs font-semibold uppercase tracking-wider hover:text-[#D4AF37]">Gouvernance &amp; Opérations (4)</button>
+        <button type="button" data-drive-cat="modeles" class="drive-cat-btn px-4 py-2 rounded-lg bg-[#0B1F44] text-[#C0C0C0] border border-[#D4AF37]/35 text-xs font-semibold uppercase tracking-wider hover:text-[#D4AF37]">Modèles &amp; Formulaires (3)</button>
+      </div>
+
+      <!-- Grille des 16 documents Google Drive -->
+      <div id="drive-library-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Injecté dynamiquement par JS avec les 16 URLs exactes -->
+      </div>
+    </div>
+  </section></div>
+<div class="screen" id="s-messagerie" data-title="Messagerie"><div class="px-4 pt-5"><div class="font-serif text-xl font-bold tracking-widest text-[#D4AF37]">SALON DE LA MEUTE</div><div class="text-xs text-[#C0C0C0] mb-4 no-justify-left">Messagerie des membres.</div><div id="c-state" class="surface-obsidian rounded-xl p-5 text-sm text-[#EAEAEA] no-justify-left"></div></div></div>
+<div class="screen" id="s-docs" data-title="Documents"><div class="px-4 pt-5"><div class="font-serif text-xl font-bold tracking-widest text-[#D4AF37]">DOCUMENTS</div><div class="text-xs text-[#C0C0C0] mb-3 no-justify-left">Les textes officiels, consultables hors ligne.</div><input id="d-q" type="search" placeholder="Rechercher dans tous les documents…" class="w-full px-4 py-3 rounded-xl bg-[#0B1F44] border border-[#D4AF37]/45 text-sm text-[#EAEAEA] placeholder-[#C0C0C0]/60 mb-3"/><div id="d-cats" class="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4"></div><div id="d-list" class="space-y-3 mt-2"></div><div class="mt-6 pt-4 border-t border-[#D4AF37]/25"><div id="d-lvls" class="mb-2"></div></div></div></div>
+<div class="screen" id="s-carte" data-title="Ma carte"><div class="px-4 pt-5" id="k-root"></div></div>
+<div class="screen" id="s-admin" data-title="Administration"><div class="px-4 pt-5"><div class="font-serif text-xl font-bold tracking-widest text-[#D4AF37] mb-3">ADMINISTRATION</div><div id="adm"></div></div></div>
+<div class="screen" id="s-lupus" data-title="LUPUS"><div class="px-4 pt-5">
+<div class="flex items-center gap-3 mb-3"><div class="w-12 h-12 rounded-full bg-[#0B1F44] border border-[#D4AF37] text-[#D4AF37] p-2"><svg viewBox="0 0 100 100"><polygon points="50,18 33,36 28,22 24,46 34,64 50,82 66,64 76,46 72,22 67,36" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M50,82 L42,60 L50,66 L58,60 Z" fill="currentColor"/></svg></div>
+<div><div class="font-serif text-xl font-bold tracking-widest text-[#D4AF37]">LUPUS</div><div class="text-xs text-[#C0C0C0]">Assistant de The Meute · Édition 1.1</div></div>
+<button id="l-reset" type="button" class="ml-auto text-xs px-3 py-1.5 rounded-lg border border-[#D4AF37]/40 text-[#C0C0C0]">Effacer</button></div>
+<div id="l-chips" class="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4"><button type="button" class="chip shrink-0 text-xs px-3 py-2 rounded-full border border-[#D4AF37]/45 bg-[#0B1F44] text-[#EAEAEA]">Quel est le fondement spirituel de The Meute ?</button><button type="button" class="chip shrink-0 text-xs px-3 py-2 rounded-full border border-[#D4AF37]/45 bg-[#0B1F44] text-[#EAEAEA]">Comment se déroule l’intégration d’un Novice sur 45 jours ?</button><button type="button" class="chip shrink-0 text-xs px-3 py-2 rounded-full border border-[#D4AF37]/45 bg-[#0B1F44] text-[#EAEAEA]">Quels sont les 12 principes du Code du Loup ?</button><button type="button" class="chip shrink-0 text-xs px-3 py-2 rounded-full border border-[#D4AF37]/45 bg-[#0B1F44] text-[#EAEAEA]">Quelle est la répartition budgétaire 50/30/20 ?</button></div>
+<div id="l-msgs" class="space-y-3 mt-2 pb-3"></div>
+<form id="l-form" class="lform flex gap-2"><input id="l-input" required autocomplete="off" placeholder="Pose ta question sur les documents…" class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-[#0B1F44] border border-[#D4AF37]/45 text-sm text-[#EAEAEA] placeholder-[#C0C0C0]/60 focus:outline-none focus:border-[#D4AF37]"/>
+<button id="l-send" type="submit" class="px-4 rounded-xl bg-[#D4AF37] text-[#0B0B0B] font-bold text-xs uppercase tracking-wider">Envoyer</button></form></div></div>
+<div id="solemn-modal" class="fixed inset-0 z-50 hidden solemn-mode-overlay backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full bg-[#0B1F44] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-10 shadow-2xl relative">
+      <button id="close-solemn-modal" type="button" class="absolute top-5 right-5 p-2 rounded-lg bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/40 hover:bg-[#D4AF37] hover:text-[#0B0B0B] transition" aria-label="Fermer">
+        &#10005;
+      </button>
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.28em] text-[#D4AF37] block mb-2">Cérémonial d'Intronisation — Édition 1.1</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#EAEAEA] no-justify">Le Serment Solennel de The Meute</h3>
+        <div class="gold-divider mt-4"></div>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg text-[#EAEAEA] leading-relaxed bg-[#0B0B0B]/80 p-6 sm:p-8 rounded-xl border border-[#D4AF37]/40">
+        <p>
+          « Devant Dieu, reconnaissant Jésus-Christ comme seul Seigneur et seul Dieu, et en présence des membres assemblés de The Meute, moi, <span class="text-[#D4AF37] font-semibold">[Nom et Prénom]</span>, je prête librement et solennellement serment d'honneur.
+        </p>
+        <p>
+          Je jure fidélité à la Constitution, à la Charte et au Code du Loup de The Meute. Je m'engage à défendre l'unité de la Meute contre toute division, à pratiquer une loyauté sans calcul envers mes frères et sœurs d'armes, à observer la discipline librement consentie et à garder le silence sur ce qui doit demeurer protégé.
+        </p>
+        <p>
+          Je promets de ne jamais user de ma force, de mon rang ou de l'influence de la Meute pour opprimer le faible ou servir un intérêt indigne, mais de toujours agir avec justice, courage et humilité. Si je viens à manquer à ma parole, j'accepte d'en répondre devant ma conscience et devant le Conseil de l'Ordre. Ainsi m'aide Dieu. »
+        </p>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="font-serif text-xs tracking-[0.2em] text-[#D4AF37] uppercase">UNITÉ &bull; LOYAUTÉ &bull; DISCIPLINE &bull; HONNEUR</span>
+        <button id="close-solemn-modal-btn" type="button" class="px-6 py-2.5 rounded-lg bg-[#D4AF37] text-[#0B0B0B] text-xs font-bold uppercase tracking-wider hover:bg-[#E8CC6B] transition">
+          Quitter le Mode Solennel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+<div id="more" class="sheet-bg"><div class="w-full bg-[#0B1F44] border-t border-[#D4AF37]/50 rounded-t-2xl p-4" style="padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))"><div class="font-serif text-[#D4AF37] tracking-widest text-sm mb-3 no-justify-left">PLUS</div><button type="button" data-go="code-serment" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/30 text-[#EAEAEA] text-sm">Code & Serment</button><button type="button" data-go="symboles-anneaux" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/30 text-[#EAEAEA] text-sm">Symboles & Anneaux</button><button type="button" data-go="gouvernance" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/30 text-[#EAEAEA] text-sm">Gouvernance</button><button type="button" data-go="integration" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/30 text-[#EAEAEA] text-sm">Intégration & Candidature</button><button type="button" data-go="bibliotheque" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/30 text-[#EAEAEA] text-sm">Archives Drive</button><button type="button" data-go="docs" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/30 text-[#EAEAEA] text-sm">Documents</button><button type="button" data-go="carte" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/30 text-[#EAEAEA] text-sm">Ma carte de membre</button><button type="button" data-go="admin" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/30 text-[#C0C0C0] text-sm">Administration</button><button type="button" id="session-switch-menu-btn" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/60 text-[#D4AF37] font-bold text-sm">Switch (Invité / Membre)</button><button type="button" id="b-install" class="block w-full text-left px-4 py-3 mb-2 rounded-lg bg-[#D4AF37] text-[#0B0B0B] font-bold text-sm">Installer l’app sur le téléphone</button><div id="inst" class="hidden text-xs text-[#C0C0C0] leading-relaxed no-justify-left"></div></div></div>
+<nav class="bnav"><button type="button" data-go="accueil" class=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button><button type="button" data-go="textes-fondateurs" class=""><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 4v16"/></svg><span>Textes</span></button><button type="button" data-go="lupus" class="big"><span class="ic"><svg viewBox="0 0 100 100" style="width:28px;height:28px;stroke-width:5"><polygon points="50,18 33,36 28,22 24,46 34,64 50,82 66,64 76,46 72,22 67,36" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M50,82 L42,60 L50,66 L58,60 Z" fill="currentColor"/></svg></span><span>LUPUS</span></button><button type="button" data-go="messagerie" class=""><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Messages</span></button><button type="button" id="b-more"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Plus</span></button></nav>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. DONNÉES : LES 26 ARTICLES DE LA CHARTE DE THE MEUTE
+         ---------------------------------------------------------------------- */
+      const charteArticles = [
+        // I. VALEURS ET CONDUITE (Articles 1 à 15)
+        { num: 1, cat: 'valeurs', title: 'Primauté de l’Honneur', text: 'Tout membre de The Meute place l’honneur au-dessus de l’intérêt immédiat. L’honneur consiste à conformer ses actes à sa parole, même lorsque nul témoin n’observe.' },
+        { num: 2, cat: 'valeurs', title: 'Loyauté Fraternelle', text: 'La loyauté envers la Meute et envers chacun de ses membres est inconditionnelle dans le bien et la droiture. Nul ne trahit, ne calomnie ni n’abandonne un pair dans l’adversité.' },
+        { num: 3, cat: 'valeurs', title: 'Unité et Cohésion', text: 'Les divergences d’analyse s’expriment avec franchise dans les instances prévues à cet effet ; une fois la décision arrêtée, la Meute agit d’un seul corps et d’une seule voix.' },
+        { num: 4, cat: 'valeurs', title: 'Discipline Librement Consentie', text: 'La discipline de The Meute n’est pas une servitude mais l’armure de la liberté collective. Chacun respecte les horaires, les engagements pris et les résolutions adoptées.' },
+        { num: 5, cat: 'valeurs', title: 'Dignité et Maîtrise de Soi', text: 'En public comme en privé, le membre conserve une tenue digne, un langage maîtrisé et un comportement exemplaire, refusant la colère stérile et la vulgarité.' },
+        { num: 6, cat: 'valeurs', title: 'Vérité et Droiture', text: 'Le mensonge, la dissimulation malveillante et la manipulation sont incompatibles avec l’appartenance à The Meute. Chaque membre doit la vérité à ses pairs.' },
+        { num: 7, cat: 'valeurs', title: 'Solidarité Active', text: 'La fraternité se prouve par les actes. Lorsqu’un membre traverse une épreuve grave, la Meute mobilise ses ressources humaines, morales et matérielles pour le relever.' },
+        { num: 8, cat: 'valeurs', title: 'Protection du Faible', text: 'La force acquise au sein de l’organisation sert à défendre l’innocent, à soutenir le vulnérable et à promouvoir la justice, jamais à intimider ou opprimer.' },
+        { num: 9, cat: 'valeurs', title: 'Humilité dans l’Accomplissement', text: 'Nous ne cherchons pas à être craints, nous cherchons à être dignes. L’orgueil, la vantardise et la recherche d’honneurs vains sont proscrits.' },
+        { num: 10, cat: 'valeurs', title: 'Transmission du Savoir', text: 'Chaque Loup et chaque Louve partage généreusement ses connaissances, ses compétences et son expérience afin d’élever le niveau collectif de la Meute.' },
+        { num: 11, cat: 'valeurs', title: 'Respect des Engagements Financiers', text: 'La contribution régulière aux charges communes et au fonds de solidarité constitue un devoir d’équité et de responsabilité envers l’œuvre collective.' },
+        { num: 12, cat: 'valeurs', title: 'Discrétion et Pudeur', text: 'Ce qui se dit en conseil et les actes d’entraide accomplis demeurent couverts par le sceau de la discrétion. La pudeur préserve la dignité de tous.' },
+        { num: 13, cat: 'valeurs', title: 'Exemplarité Familiale et Civique', text: 'Le membre honore ses devoirs envers sa famille, respecte les lois justes de la cité et contribue positivement à la paix sociale.' },
+        { num: 14, cat: 'valeurs', title: 'Refus des Cliques et Factions', text: 'La constitution de clans secrets, de cabales ou de groupes de pression internes visant à contourner les institutions est formellement interdite.' },
+        { num: 15, cat: 'valeurs', title: 'Persévérance dans l’Effort', text: 'Face à l’obstacle, le membre de The Meute ne cède ni au découragement ni à la plainte ; il analyse, s’adapte et persévère jusqu’à l’achèvement de sa mission.' },
+
+        // II. L'ALPHA ET LES LIMITES DE L'AUTORITÉ (Articles 16 à 18)
+        { num: 16, cat: 'autorite', title: 'Nature de l’Autorité de l’Alpha', text: 'L’Alpha exerce le commandement suprême de l’organisation non comme un privilège personnel, mais comme une charge de service, de veille et de responsabilité devant Dieu et devant la Meute.' },
+        { num: 17, cat: 'autorite', title: 'Limites Constitutionnelles du Pouvoir', text: 'L’autorité de l’Alpha et des Bêtas est strictement bornée par la Constitution, la Charte et la morale chrétienne. Nul ordre ne peut exiger d’un membre un acte contraire à sa conscience, à l’honneur ou à la loi.' },
+        { num: 18, cat: 'autorite', title: 'Redevabilité et Contrôle Éthique', text: 'Tout détenteur d’une fonction d’autorité rend compte de sa gestion devant le Conseil et demeure soumis au contrôle vigilant du Conseiller éthique et du Trésorier.' },
+
+        // III. CONTINUITÉ ET MANQUEMENTS (Articles 19 à 26)
+        { num: 19, cat: 'continuite', title: 'Continuité Institutionnelle', text: 'The Meute transcende les personnes qui la dirigent temporairement. Des mécanismes statutaires garantissent la vacance, l’intérim par le Vice-Alpha et la transmission ordonnée des charges.' },
+        { num: 20, cat: 'continuite', title: 'Garde des Symboles et Insignes', text: 'Le Sceau, le Blason, le Drapeau et les Anneaux 316L sont le patrimoine sacré de l’Ordre. Leur usage non autorisé ou leur altération constitue une atteinte grave à l’institution.' },
+        { num: 21, cat: 'continuite', title: 'Prévention et Résolution des Conflits', text: 'Tout différend entre membres est réglé fraternellement en interne par la médiation du Conseiller éthique avant toute escalade, dans un esprit de vérité et de réconciliation.' },
+        { num: 22, cat: 'continuite', title: 'Qualification des Manquements', text: 'Constituent des manquements graves : la trahison de la confidentialité, le parjure, l’atteinte délibérée à l’unité, l’abus d’autorité, la malversation financière et le reniement des engagements statutaires.' },
+        { num: 23, cat: 'continuite', title: 'Procédure Disciplinaire Équitable', text: 'Aucune sanction ne peut être prononcée sans que le membre concerné ait été entendu dans sa défense devant le Conseil éthique, selon le principe du contradictoire.' },
+        { num: 24, cat: 'continuite', title: 'Échelle des Sanctions', text: 'Selon la gravité des faits, le Conseil peut prononcer l’avertissement fraternel, la suspension temporaire de fonction ou de droits, ou la radiation définitive de l’Ordre.' },
+        { num: 25, cat: 'continuite', title: 'Restitution en Cas de Départ ou Radiation', text: 'Tout membre quittant The Meute ou radié restitue immédiatement son Anneau numéroté et les archives en sa possession au Secrétariat général ; son numéro est consigné au registre.' },
+        { num: 26, cat: 'continuite', title: 'Inviolabilité de la Charte', text: 'La présente Charte entre en vigueur dès sa promulgation et s’impose à tous les membres présents et à venir. Toute révision requiert la procédure constitutionnelle solennelle.' }
+      ];
+
+      const charteGrid = document.getElementById('charte-articles-grid');
+      function renderCharte(filter = 'all') {
+        const filtered = filter === 'all' ? charteArticles : charteArticles.filter(a => a.cat === filter);
+        charteGrid.innerHTML = filtered.map(a => `
+          <div class="searchable-card surface-obsidian rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">Article ${String(a.num).padStart(2, '0')}</span>
+                <span class="text-[10px] uppercase tracking-widest text-[#C0C0C0] px-2 py-0.5 rounded bg-[#0B1F44]">
+                  ${a.cat === 'valeurs' ? 'Valeurs & Conduite' : a.cat === 'autorite' ? 'Autorité & Limites' : 'Continuité & Discipline'}
+                </span>
+              </div>
+              <h4 class="font-serif text-base font-bold text-[#EAEAEA] mb-2 no-justify-left">${a.title}</h4>
+              <p class="text-xs sm:text-sm text-[#C0C0C0] leading-relaxed">${a.text}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+      renderCharte('all');
+
+      document.querySelectorAll('.charte-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.charte-filter-btn').forEach(b => {
+            b.classList.remove('bg-[#D4AF37]', 'text-[#0B0B0B]', 'font-bold');
+            b.classList.add('bg-[#0B1F44]', 'text-[#C0C0C0]', 'font-semibold');
+          });
+          btn.classList.remove('bg-[#0B1F44]', 'text-[#C0C0C0]', 'font-semibold');
+          btn.classList.add('bg-[#D4AF37]', 'text-[#0B0B0B]', 'font-bold');
+          renderCharte(btn.dataset.charteFilter);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. DONNÉES : LES 12 PRINCIPES DU CODE DU LOUP (ARTICLE 87)
+         ---------------------------------------------------------------------- */
+      const codeDuLoup = [
+        { num: 'I', title: 'La Foi comme Boussole', ref: 'Const. Art. 2 bis & Règl. Art. 1 bis', text: 'Reconnaître Jésus-Christ comme Seigneur en toutes circonstances et fonder chaque décision sur la vérité, la justice et la crainte révérencielle de Dieu.' },
+        { num: 'II', title: 'L’Unité avant l’Ego', ref: 'Charte Art. 3 & Art. 14', text: 'Placer la cohésion de la Meute au-dessus des susceptibilités personnelles. La force du loup est la meute, et la force de la meute est chaque loup.' },
+        { num: 'III', title: 'La Loyauté Inaltérable', ref: 'Charte Art. 2 & Serment V1.1', text: 'Défendre l’honneur de ses frères et sœurs en leur absence comme en leur présence, et ne jamais pactiser avec ce qui nuit à l’intégrité de l’Ordre.' },
+        { num: 'IV', title: 'La Parole Sacrée', ref: 'Charte Art. 1 & Art. 6', text: 'Ne promettre que ce que l’on peut tenir et accomplir intégralement ce que l’on a promis. Pour un membre de The Meute, la parole donnée vaut contrat.' },
+        { num: 'V', title: 'La Discipline Intérieure', ref: 'Charte Art. 4 & Art. 5', text: 'Maîtriser ses impulsions, respecter la règle commune et cultiver la rigueur quotidienne dans le travail, le temps et la conduite.' },
+        { num: 'VI', title: 'Le Courage Silencieux', ref: 'Préambule & Charte Art. 9', text: 'Affronter l’adversité sans ostentation ni plainte. Nous ne cherchons pas à être craints par le bruit, mais respectés par la dignité.' },
+        { num: 'VII', title: 'La Solidarité Agissante', ref: 'Charte Art. 7 & Pôle Solidarité', text: 'Veiller sur les siens dans l’épreuve matérielle, morale ou familiale avec promptitude, générosité et discrétion absolue.' },
+        { num: 'VIII', title: 'La Garde du Secret', ref: 'Règl. Art. 24 & Charte Art. 12', text: 'Protéger la confidentialité des délibérations, des identités et des œuvres d’entraide contre toute curiosité extérieure.' },
+        { num: 'IX', title: 'Le Service par l’Autorité', ref: 'Charte Art. 16 à 18', text: 'Concevoir toute responsabilité confiée comme un devoir d’exemplarité et de protection envers ceux que l’on conduit.' },
+        { num: 'X', title: 'L’Élévation Continue', ref: 'Charte Art. 10 & Prog. Savoir', text: 'Refuser la médiocrité intellectuelle ou morale ; apprendre sans relâche et transmettre loyalement son savoir aux Novices et aux pairs.' },
+        { num: 'XI', title: 'La Justice sans Compromis', ref: 'Const. Art. 5 & Charte Art. 8', text: 'Traiter chaque membre avec équité, protéger le vulnérable contre l’arbitraire et accepter le jugement juste du Conseil.' },
+        { num: 'XII', title: 'La Fidélité Jusqu’au Terme', ref: 'Const. Art. 4 & Charte Art. 19', text: 'Demeurer constant dans l’engagement librement souscrit, bâtir pour les générations futures et laisser une trace d’honneur.' }
+      ];
+
+      const codeGrid = document.getElementById('code-loup-grid');
+      codeGrid.innerHTML = codeDuLoup.map(item => `
+        <div class="surface-navy rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-lg bg-[#0B0B0B] border border-[#D4AF37]/60 text-[#D4AF37] font-serif font-bold text-sm flex items-center justify-center">${item.num}</span>
+              <span class="text-[11px] font-mono text-[#D4AF37]/90">${item.ref}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-[#EAEAEA] mb-2 no-justify-left">${item.title}</h3>
+            <p class="text-xs sm:text-sm text-[#C0C0C0] leading-relaxed">${item.text}</p>
+          </div>
+        </div>
+      `).join('');
+
+      /* ----------------------------------------------------------------------
+         3. SÉLECTEUR INTERACTIF : FICHE ORFÈVRE DES 4 INSIGNES (ANNEAUX 316L)
+         ---------------------------------------------------------------------- */
+      const ringData = {
+        alpha: {
+          code: '01 / ALPHA',
+          title: 'Anneau de l’Alpha (Pièce Unique n° 01)',
+          material: 'Acier inoxydable chirurgical 316L — Revêtement PVD Or poli satiné avec double liseré brillant',
+          dimensions: 'Largeur 6 mm • Épaisseur 2,2 mm • Profil confort intérieur',
+          engraving: 'MEUTE · 01 · I · 2026',
+          attribution: 'Attribué exclusivement à l’Alpha en exercice lors de son investiture. Numéro 01 unique et inaliénable, transmis au successeur lors de la passation officielle.',
+          svg: `
+            <svg viewBox="0 0 260 220" class="w-full max-w-[240px]">
+              <defs>
+                <linearGradient id="pvdGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#9E7E1E"/>
+                  <stop offset="30%" stop-color="#F2D675"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="75%" stop-color="#F5DF8A"/>
+                  <stop offset="100%" stop-color="#8A6C14"/>
+                </linearGradient>
+              </defs>
+              <!-- Anneau 3D stylisé -->
+              <ellipse cx="130" cy="95" rx="78" ry="34" fill="none" stroke="#8A6C14" stroke-width="18"/>
+              <ellipse cx="130" cy="95" rx="78" ry="34" fill="none" stroke="url(#pvdGold)" stroke-width="14"/>
+              <!-- Liserés -->
+              <ellipse cx="130" cy="90" rx="78" ry="32" fill="none" stroke="#FFF3B8" stroke-width="1.2"/>
+              <ellipse cx="130" cy="100" rx="78" ry="32" fill="none" stroke="#FFF3B8" stroke-width="1.2"/>
+              <!-- Gravure intérieure affichée -->
+              <rect x="35" y="155" width="190" height="34" rx="6" fill="#0B0B0B" stroke="#D4AF37" stroke-width="1.2"/>
+              <text x="130" y="176" text-anchor="middle" fill="#D4AF37" font-family="monospace" font-size="12" font-weight="bold" letter-spacing="1.5">MEUTE · 01 · I · 2026</text>
+            </svg>`
+        },
+        conseil: {
+          code: '02 / CONSEIL',
+          title: 'Anneau du Conseil & des Bêtas (n° 02 à 0X)',
+          material: 'Acier inoxydable chirurgical 316L — Revêtement PVD Noir satiné avec liserés latéraux PVD Or',
+          dimensions: 'Largeur 6 mm • Épaisseur 2,2 mm • Finition brossée mate haute résistance',
+          engraving: 'MEUTE · 02 · I · [Pôle] · 2026',
+          attribution: 'Attribué aux membres du Conseil (Vice-Alpha, Secrétaire général, Trésorier, Conseiller éthique et Bêtas chefs de Pôle). Numérotation séquentielle de 02 à 0X avec mention du Pôle.',
+          svg: `
+            <svg viewBox="0 0 260 220" class="w-full max-w-[240px]">
+              <defs>
+                <linearGradient id="pvdBlack" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0B0B0B"/>
+                  <stop offset="35%" stop-color="#2A2E35"/>
+                  <stop offset="50%" stop-color="#141619"/>
+                  <stop offset="75%" stop-color="#363B44"/>
+                  <stop offset="100%" stop-color="#0B0B0B"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="130" cy="95" rx="78" ry="34" fill="none" stroke="#D4AF37" stroke-width="18"/>
+              <ellipse cx="130" cy="95" rx="78" ry="34" fill="none" stroke="url(#pvdBlack)" stroke-width="13"/>
+              <!-- Double liseré doré -->
+              <ellipse cx="130" cy="88" rx="78" ry="32" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
+              <ellipse cx="130" cy="102" rx="78" ry="32" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
+              <!-- Gravure -->
+              <rect x="25" y="155" width="210" height="34" rx="6" fill="#0B0B0B" stroke="#D4AF37" stroke-width="1.2"/>
+              <text x="130" y="176" text-anchor="middle" fill="#D4AF37" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="1">MEUTE · 02 · I · [PÔLE] · 2026</text>
+            </svg>`
+        },
+        membre: {
+          code: '03 / MEMBRE',
+          title: 'Anneau Membre Confirmé (Loup / Louve)',
+          material: 'Acier inoxydable chirurgical 316L brossé naturel (sans liseré ni revêtement PVD)',
+          dimensions: 'Largeur 6 mm • Épaisseur 2,2 mm • Finition acier brossé souverain',
+          engraving: 'MEUTE · [N° Matricule] · I · 2026',
+          attribution: 'Remis lors de la cérémonie de prestation de serment après vote de confirmation du Conseil (quorum 75 %, majorité 2/3). Cofinancé à parité 50/50 entre le membre et la Trésorerie.',
+          svg: `
+            <svg viewBox="0 0 260 220" class="w-full max-w-[240px]">
+              <defs>
+                <linearGradient id="steel316" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7A7F85"/>
+                  <stop offset="35%" stop-color="#E2E5E9"/>
+                  <stop offset="50%" stop-color="#B0B5BC"/>
+                  <stop offset="75%" stop-color="#EAECEF"/>
+                  <stop offset="100%" stop-color="#6E7379"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="130" cy="95" rx="78" ry="34" fill="none" stroke="#5A5E63" stroke-width="18"/>
+              <ellipse cx="130" cy="95" rx="78" ry="34" fill="none" stroke="url(#steel316)" stroke-width="14"/>
+              <ellipse cx="130" cy="95" rx="78" ry="33" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="0.8" stroke-dasharray="4 2"/>
+              <!-- Gravure -->
+              <rect x="30" y="155" width="200" height="34" rx="6" fill="#0B0B0B" stroke="#C0C0C0" stroke-width="1.2"/>
+              <text x="130" y="176" text-anchor="middle" fill="#EAEAEA" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.2">MEUTE · [N°] · I · 2026</text>
+            </svg>`
+        },
+        recrue: {
+          code: '04 / RECRUE',
+          title: 'Bracelet de Probation Novice (Recrue)',
+          material: 'Cuir pleine fleur noir mat, largeur 12 mm, fermoir acier 316L noirci',
+          dimensions: 'Largeur 12 mm • Marquage : Emblème du Loup estampé à chaud',
+          engraving: 'Aucun numéro matricule attribué durant la probation',
+          attribution: 'Remis dès l’admission au statut de Novice (Étape 3) pour la durée de la probation de 45 jours (+ 15 jours éventuels). Restitué lors de la remise de l’Anneau 316L.',
+          svg: `
+            <svg viewBox="0 0 260 220" class="w-full max-w-[240px]">
+              <!-- Bracelet cuir noir 12mm -->
+              <ellipse cx="130" cy="95" rx="82" ry="36" fill="none" stroke="#262626" stroke-width="24"/>
+              <ellipse cx="130" cy="95" rx="82" ry="36" fill="none" stroke="#0F0F0F" stroke-width="20"/>
+              <!-- Surpiqûres discrètes -->
+              <ellipse cx="130" cy="87" rx="82" ry="34" fill="none" stroke="#3A3A3A" stroke-width="1" stroke-dasharray="4 3"/>
+              <ellipse cx="130" cy="103" rx="82" ry="34" fill="none" stroke="#3A3A3A" stroke-width="1" stroke-dasharray="4 3"/>
+              <!-- Médaillon estampé à chaud -->
+              <rect x="112" y="114" width="36" height="22" rx="4" fill="#171717" stroke="#D4AF37" stroke-width="1.2"/>
+              <polygon points="130,118 124,124 127,131 133,131 136,124" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+              <!-- Mention -->
+              <rect x="30" y="155" width="200" height="34" rx="6" fill="#0B0B0B" stroke="#D4AF37" stroke-width="1"/>
+              <text x="130" y="176" text-anchor="middle" fill="#C0C0C0" font-family="monospace" font-size="11" letter-spacing="1">CUIR NOIR 12 MM • SANS NUMÉRO</text>
+            </svg>`
+        }
+      };
+
+      const ringSvgStage = document.getElementById('ring-svg-stage');
+      const ringSpecsStage = document.getElementById('ring-specs-stage');
+
+      function renderRing(key) {
+        const r = ringData[key];
+        ringSvgStage.innerHTML = r.svg;
+        ringSpecsStage.innerHTML = `
+          <div class="inline-block px-3 py-1 rounded bg-[#0B1F44] border border-[#D4AF37]/50 text-xs font-mono text-[#D4AF37]">${r.code}</div>
+          <h4 class="font-serif text-xl sm:text-2xl font-bold text-[#EAEAEA] no-justify-left">${r.title}</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-lg bg-[#0B1F44]/50 border border-[#D4AF37]/20">
+              <span class="block text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold mb-1">Alliage &amp; Finition</span>
+              <span class="text-xs text-[#EAEAEA]">${r.material}</span>
+            </div>
+            <div class="p-3.5 rounded-lg bg-[#0B1F44]/50 border border-[#D4AF37]/20">
+              <span class="block text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold mb-1">Cotes &amp; Gravure</span>
+              <span class="text-xs text-[#EAEAEA]">${r.dimensions}<br/><strong class="text-[#D4AF37] font-mono">${r.engraving}</strong></span>
+            </div>
+          </div>
+          <p class="text-sm text-[#C0C0C0] leading-relaxed pt-1">
+            <strong class="text-[#EAEAEA]">Protocole d'attribution :</strong> ${r.attribution}
+          </p>
+          <div class="pt-2">
+            <a href="https://drive.google.com/file/d/1sGX9cVjAXG_Hw1FsWO3MgCge3hydYJVF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-[#D4AF37] hover:underline">
+              Consulter la Fiche Orfèvre PDF complète sur Google Drive &#8599;
+            </a>
+          </div>
+        `;
+      }
+      renderRing('alpha');
+
+      document.querySelectorAll('.ring-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ring-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderRing(btn.dataset.ring);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. COFFRE DOCUMENTAIRE : LES 16 ARCHIVES GOOGLE DRIVE OFFICIELLES
+         ---------------------------------------------------------------------- */
+      const driveDocuments = [
+        // Textes Fondateurs
+        { cat: 'fondateurs', tag: 'Texte Fondateur', title: 'La Constitution de The Meute', desc: 'Loi fondamentale fixant la nature, la hiérarchie normative, les droits des membres et les organes souverains.', url: 'https://drive.google.com/file/d/1Oi3oQtgRzfhr8TYYCOaKIREpF0f1L2X7/view?usp=drivesdk' },
+        { cat: 'fondateurs', tag: 'Amendement V1.1', title: 'Avenant d’Amendements n° 01 (V1.1)', desc: 'Intégration statutaire du fondement spirituel chrétien (Art. 2 bis), révision du Serment et précisions d’admission.', url: 'https://drive.google.com/file/d/1-2wy-sqxJr4L4Mpyybyoin9Z6UamlLUj/view?usp=drivesdk' },
+        { cat: 'fondateurs', tag: 'Texte Fondateur', title: 'La Charte de The Meute', desc: 'Les 26 articles régissant les valeurs, la conduite fraternelle, les limites de l’autorité de l’Alpha et la discipline.', url: 'https://drive.google.com/file/d/1M84W5ENeHl0xeTdgLzhANnSaxaAqneiI/view?usp=drivesdk' },
+        { cat: 'fondateurs', tag: 'Article 87', title: 'Le Code du Loup', desc: 'Les douze principes cardinaux de leadership, de loyauté et d’honneur applicables quotidiennement à chaque membre.', url: 'https://drive.google.com/file/d/1RSHqKK2qWToL96bq2X6QyhPqvqB2z913/view?usp=drivesdk' },
+        { cat: 'fondateurs', tag: 'Référentiel', title: 'Manuel Institutionnel', desc: 'Guide complet d’interprétation des textes, règles de fonctionnement interne et procédures cérémonielles.', url: 'https://drive.google.com/file/d/11ucLBymb37jCxLTQf0PNFvJ858kCvhg5/view?usp=drivesdk' },
+
+        // Identité & Symboles
+        { cat: 'identite', tag: 'Emblème Officiel', title: 'Le Sceau de The Meute', desc: 'Visuel haute définition du sceau circulaire officiel servant à authentifier les actes et décrets de l’Ordre.', url: 'https://drive.google.com/file/d/1HhyXEJxJwYGm6mAc4814n7sCfnMx9qEU/view?usp=drivesdk' },
+        { cat: 'identite', tag: 'Emblème Officiel', title: 'Le Blason Officiel', desc: 'Armoiries héraldiques bleu nuit et or portant l’écu du loup, la croix de foi et la devise complète.', url: 'https://drive.google.com/file/d/1Zqi3N324gm6KMbnsGPGc3Ed8iJaYS2nR/view?usp=drivesdk' },
+        { cat: 'identite', tag: 'Emblème Officiel', title: 'Le Drapeau & Étendard', desc: 'Charte graphique de la bannière cérémonielle déployée lors des assemblées plénières et cérémonies.', url: 'https://drive.google.com/file/d/1HLDopNIBgcQnk1t8gEo5xseNmLlltuHy/view?usp=drivesdk' },
+        { cat: 'identite', tag: 'Orfèvrerie', title: 'Fiche Orfèvre — Les Anneaux', desc: 'Cahier des charges techniques des anneaux acier 316L (Alpha, Conseil, Membre) et du bracelet cuir Recrue.', url: 'https://drive.google.com/file/d/1sGX9cVjAXG_Hw1FsWO3MgCge3hydYJVF/view?usp=drivesdk' },
+
+        // Gouvernance & Opérations
+        { cat: 'gouvernance', tag: 'Protocole', title: 'Titres et Formules d’Adresses', desc: 'Référentiel protocolaire des appellations (Alpha, Vice-Alpha, Bêta, Loup, Louve, Novice) et règles de préséance.', url: 'https://drive.google.com/file/d/1FYCvKdksGiUGs0JaWHkh-7S2-YfhSyI-/view?usp=drivesdk' },
+        { cat: 'gouvernance', tag: 'Administration', title: 'Dossier de Fonctionnement', desc: 'Organisation pratique des cinq Pôles institutionnels, règles budgétaires (50/30/20) et flux de décision.', url: 'https://drive.google.com/file/d/1sjTEzdb8SFsh3RALiOMuQG6xdd9DOfl5/view?usp=drivesdk' },
+        { cat: 'gouvernance', tag: 'Exécutif', title: 'Résolution Opérationnelle', desc: 'Acte exécutif fixant les directives opérationnelles immédiates et le calendrier de déploiement des travaux.', url: 'https://drive.google.com/file/d/1waEmigzTjdGfLsIdgifH0q-pQeTSFvXV/view?usp=drivesdk' },
+        { cat: 'gouvernance', tag: 'Planification', title: 'Plan Annuel de The Meute', desc: 'Calendrier annuel des douze séances Savoir & Entraide, des quatre chantiers trimestriels et des assemblées.', url: 'https://drive.google.com/file/d/1NTwIHjTP_PdcV7zA78RU7H1spjwQfp8P/view?usp=drivesdk' },
+
+        // Modèles & Formulaires
+        { cat: 'modeles', tag: 'Recrutement', title: 'Invitation à Candidater', desc: 'Document officiel remis aux postulants pressentis présentant la vocation de l’Ordre et les conditions d’accès.', url: 'https://drive.google.com/file/d/1sbRoQOjM3P-S2gWOlvGhS1iXrizRZi_G/view?usp=drivesdk' },
+        { cat: 'modeles', tag: 'Secrétariat', title: 'Modèles Administratifs Officiels', desc: 'Gabarits normalisés pour les actes, convocations, déclarations de candidature et correspondances du Conseil.', url: 'https://drive.google.com/file/d/1OVNNWTr7s9xRXwn6Na1X4NjoPWhdFjq0/view?usp=drivesdk' },
+        { cat: 'modeles', tag: 'Archives', title: 'Exemple de Compte Rendu', desc: 'Modèle officiel de procès-verbal d’assemblée et de séance mensuelle rédigé selon les normes des Archives.', url: 'https://drive.google.com/file/d/1QRjo3FcFHmmud65co5cGH_xMu2nyaGEl/view?usp=drivesdk' }
+      ];
+
+      const driveGrid = document.getElementById('drive-library-grid');
+      function renderDriveLibrary(cat = 'all') {
+        const items = cat === 'all' ? driveDocuments : driveDocuments.filter(d => d.cat === cat);
+        driveGrid.innerHTML = items.map(doc => `
+          <div class="surface-navy rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-0.5 rounded bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/35 text-[10px] font-bold uppercase tracking-wider">${doc.tag}</span>
+                <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-base font-bold text-[#EAEAEA] mb-2 no-justify-left">${doc.title}</h3>
+              <p class="text-xs text-[#C0C0C0] leading-relaxed mb-5">${doc.desc}</p>
+            </div>
+            <a href="${doc.url}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg bg-[#0B0B0B] text-[#D4AF37] border border-[#D4AF37]/45 text-xs font-semibold uppercase tracking-wider hover:bg-[#D4AF37] hover:text-[#0B0B0B] transition">
+              Ouvrir sur Google Drive &#8599;
+            </a>
+          </div>
+        `).join('');
+      }
+      renderDriveLibrary('all');
+
+      document.querySelectorAll('.drive-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.drive-cat-btn').forEach(b => {
+            b.classList.remove('bg-[#D4AF37]', 'text-[#0B0B0B]', 'font-bold');
+            b.classList.add('bg-[#0B1F44]', 'text-[#C0C0C0]', 'font-semibold');
+          });
+          btn.classList.remove('bg-[#0B1F44]', 'text-[#C0C0C0]', 'font-semibold');
+          btn.classList.add('bg-[#D4AF37]', 'text-[#0B0B0B]', 'font-bold');
+          renderDriveLibrary(btn.dataset.driveCat);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. ONGLETS & RECHERCHE DES TEXTES FONDATEURS
+         ---------------------------------------------------------------------- */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach(b => {
+            b.classList.remove('active');
+            b.classList.add('bg-[#0B1F44]', 'text-[#EAEAEA]');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-[#0B1F44]', 'text-[#EAEAEA]');
+
+          tabPanels.forEach(p => p.classList.add('hidden'));
+          document.getElementById(`panel-${btn.dataset.tab}`).classList.remove('hidden');
+        });
+      });
+
+      const searchInput = document.getElementById('text-search');
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        document.querySelectorAll('.searchable-card').forEach(card => {
+          const content = card.textContent.toLowerCase();
+          card.style.display = content.includes(query) ? '' : 'none';
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. MODE LECTURE SOLENNELLE DU SERMENT & MENU MOBILE
+         ---------------------------------------------------------------------- */
+      const solemnModal = document.getElementById('solemn-modal');
+      document.getElementById('open-solemn-modal').addEventListener('click', () => {
+        solemnModal.classList.remove('hidden');
+      });
+      document.getElementById('close-solemn-modal').addEventListener('click', () => {
+        solemnModal.classList.add('hidden');
+      });
+      document.getElementById('close-solemn-modal-btn').addEventListener('click', () => {
+        solemnModal.classList.add('hidden');
+      });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      
+});
+</script>
+<script src="session.js"></script>
+<script src="library.js"></script>
+<script src="cms.js"></script>
+<script src="admin.js"></script>
+<script src="card.js"></script>
+<script src="form.js"></script>
+<script>
+(function(){
+const CFG=window.MEUTE_CONFIG||{};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cur='accueil';
+function show(id,target){
+  const sc=$('#s-'+id);if(!sc)return;cur=id;
+  $$('.screen').forEach(s=>s.classList.toggle('on',s===sc));
+  $('#ttl').textContent=sc.dataset.title+(navigator.onLine?'':' · hors ligne');
+  $$('.bnav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  $('#b-more').classList.toggle('on',!['accueil','textes-fondateurs','lupus','messagerie'].includes(id));
+  $('#more').classList.remove('on');
+  if(id==='messagerie')msgState();if(window.MU&&MU.onShow)MU.onShow(id);
+  if(target&&target!==sc.firstElementChild&&target.scrollIntoView)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return;}
+  const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));const sc=t&&t.closest('.screen');
+  if(sc){e.preventDefault();show(sc.id.slice(2),t);}
+});
+$('#b-more').onclick=()=>$('#more').classList.add('on');
+$('#more').onclick=e=>{if(e.target.id==='more')$('#more').classList.remove('on');};
+window.addEventListener('online',()=>show(cur));window.addEventListener('offline',()=>show(cur));
+/* Installation */
+let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;});
+$('#b-install').onclick=()=>{
+  if(dp){dp.prompt();dp=null;return;}
+  const i=$('#inst');i.classList.remove('hidden');
+  i.textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)?'Sur iPhone : ouvre cette page dans Safari, touche le bouton Partager, puis « Sur l’écran d’accueil ».':'Sur Android : ouvre le menu ⋮ du navigateur, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».';
+};
+/* Messagerie */
+function msgState(){
+  $('#c-state').textContent=!navigator.onLine?'Connexion requise : la messagerie a besoin d’internet. Le reste de l’app fonctionne hors ligne.':!CFG.messagerie?'La messagerie sera activée prochainement. Tu seras prévenu dès qu’elle sera disponible.':'Messagerie en cours de connexion…';
+}
+/* LUPUS */
+let hist=[],busy=false;const box=$('#l-msgs');
+function bubble(role,text){const d=document.createElement('div');d.className='msg '+(role==='u'?'u':'m ai-msg-bubble');
+  if(role!=='u'){const l=document.createElement('span');l.className='lbl';l.textContent='LUPUS';d.appendChild(l);}
+  const t=document.createElement('span');t.textContent=text;d.appendChild(t);box.appendChild(d);d.scrollIntoView({block:'nearest'});return t;}
+function greet(){box.innerHTML='';hist=[];bubble('m','Bienvenue. Je suis LUPUS, l’assistant de The Meute. Pose-moi tes questions sur les textes de The Meute : Constitution, Charte, Code du Loup, Anneaux, gouvernance, intégration. Je réponds à partir des documents officiels.');}
+async function ask(q){
+  if(busy)return;busy=true;$('#l-send').disabled=true;
+  bubble('u',q);const out=bubble('m','Consultation des documents…');
+  try{
+    if(!navigator.onLine)throw {c:'off'};
+    if(!CFG.lupusUrl)throw {c:'cfg'};
+    hist.push({role:'user',content:q});
+    const ac=new AbortController();const to=setTimeout(()=>ac.abort(),60000);
+    const r=await fetch(CFG.lupusUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)}),signal:ac.signal});
+    clearTimeout(to);if(!r.ok)throw {c:'http'};
+    const j=await r.json();const txt=(j.text||j.reply||'').trim();if(!txt)throw {c:'http'};
+    out.textContent=txt;hist.push({role:'assistant',content:txt});
+  }catch(e){
+    if(hist.length&&hist[hist.length-1].role==='user')hist.pop();
+    out.textContent=e&&e.c==='off'?'Connexion requise : LUPUS a besoin d’internet. Le reste de l’app fonctionne hors ligne.':e&&e.c==='cfg'?'LUPUS n’est pas encore activé. Il le sera dès que son serveur sera branché.':'LUPUS est momentanément indisponible. Réessaie dans un instant.';
+  }
+  busy=false;$('#l-send').disabled=false;
+}
+$('#l-form').onsubmit=e=>{e.preventDefault();const i=$('#l-input');const q=i.value.trim();if(!q)return;i.value='';ask(q);};
+$$('.chip').forEach(c=>c.onclick=()=>ask(c.textContent));
+$('#l-reset').onclick=greet;greet();
+MU.show=show;show('accueil');
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
