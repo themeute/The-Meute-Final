@@ -108,7 +108,8 @@ window.MEUTE_CONFIG = {
       "accueil",
       "symboles-anneaux",
       "integration",
-      "admin"
+      "admin",
+      "docs"
     ],
     "novice": [
       "accueil",
