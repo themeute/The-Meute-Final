@@ -1,5 +1,16 @@
 {
   "edits": {},
-  "additions": [],
+  "additions": [
+    {
+      "id": "blk-mxr7e4dp6vg5",
+      "screen": "s-messagerie",
+      "title": "Annonces",
+      "body": "Toutes les annonces relatives à la vie de The Meute seront publiées dans l'onglet Messagerie.",
+      "mediaId": "",
+      "src": "",
+      "alt": "",
+      "position": "top"
+    }
+  ],
   "images": {}
 }
