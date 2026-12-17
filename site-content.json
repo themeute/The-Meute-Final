@@ -1,5 +1,14 @@
 {
-  "edits": {},
+  "edits": {
+    "s-symboles-anneaux:t:1": "Le Sceau de The Meute",
+    "s-symboles-anneaux:t:2": "",
+    "s-symboles-anneaux:t:3": "Le Blason Officiel",
+    "s-symboles-anneaux:t:4": "",
+    "s-symboles-anneaux:t:5": "Drapeau et Étendard",
+    "s-symboles-anneaux:t:6": "",
+    "s-symboles-anneaux:t:9": "",
+    "s-symboles-anneaux:t:8": ""
+  },
   "additions": [
     {
       "id": "blk-mxr7e4dp6vg5",
@@ -12,31 +21,86 @@
       "position": "top"
     },
     {
-      "id": "blk-mxrpit641x5i",
+      "id": "blk-mxrpyftrycgv",
       "screen": "s-symboles-anneaux",
       "title": "Le Sceau de The Meute",
       "body": "Marque d'authentification suprême des actes constitutionnels, décrets de l'Alpha et récépissés officiels. Le cercle double symbolise la cohésion impénétrable de la communauté, tandis que l'effigie géométrique du loup surmontée de la croix atteste la vigilance placée sous l'autorité du Christ.",
-      "src": "m-mxrpit64edhm.png",
+      "src": "m-mxrpyftr30pu.png",
       "alt": "",
-      "position": "top"
+      "position": "bottom"
     },
     {
-      "id": "blk-mxrplzhbmbu3",
+      "id": "blk-mxrpzchw4vcw",
       "screen": "s-symboles-anneaux",
       "title": "Le Blason Officiel",
       "body": "Armoiries protectrices de l'organisation. L'écu bleu nuit bordé d'or incarne la noblesse d'âme et le bouclier fraternel ; le chef porte la croix de foi chrétienne, le cœur porte le Loup vigilant, et le listel proclame les quatre piliers immuables de l'Ordre.",
-      "src": "m-mxrplzhdjq6z.jpg",
+      "src": "m-mxrpzchwnjtk.jpg",
       "alt": "",
-      "position": "top"
+      "position": "bottom"
     },
     {
-      "id": "blk-mxrpmsrylzuw",
+      "id": "blk-mxrpzn2fq6yj",
       "screen": "s-symboles-anneaux",
       "title": "Le Drapeau & Étendard",
       "body": "Bannière cérémonielle déployée lors des assemblées plénières, cérémonies de prestation de serment et remises d'anneaux. Le pal noir à la hampe évoque la rigueur et le silence, tandis que le champ bleu nuit frappé du Sceau d'or proclame le rayonnement souverain de la Meute.",
-      "src": "m-mxrpmsryr9cd.jpg",
+      "src": "m-mxrpzn2fqanp.jpg",
       "alt": "",
-      "position": "top"
+      "position": "bottom"
+    },
+    {
+      "id": "blk-mxrq0dggh731",
+      "screen": "s-symboles-anneaux",
+      "title": "L'emblème de The Meute",
+      "body": "Une tête de loup au regard ambré, inscrite dans un double anneau d'or, couronnée et soutenue par deux étoiles dorées qui fixent le cap, et encadrée de deux branches de laurier argentées. Le loup incarne la vigilance et la loyauté, l'or la souveraineté, l'argent l'honneur, et le fond noir la rigueur et le silence.",
+      "src": "m-mxrq0dggberd.png",
+      "alt": "",
+      "position": "bottom"
+    },
+    {
+      "id": "blk-mxrqa732y5aj",
+      "screen": "s-symboles-anneaux",
+      "title": "Les 4 Insignes de l'Anneau de la Meute",
+      "body": "",
+      "mediaId": "",
+      "src": "",
+      "alt": "",
+      "position": "bottom"
+    },
+    {
+      "id": "blk-mxrqaiyp3ose",
+      "screen": "s-symboles-anneaux",
+      "title": "Anneau de l’Alpha (Pièce Unique n° 01)",
+      "body": "Protocole d'attribution : Attribué exclusivement à l’Alpha en exercice lors de son investiture. Numéro 01 unique et inaliénable, transmis au successeur lors de la passation officielle.",
+      "src": "m-mxrqaiyrnhz3.jpg",
+      "alt": "",
+      "position": "bottom"
+    },
+    {
+      "id": "blk-mxrqbcbit6fp",
+      "screen": "s-symboles-anneaux",
+      "title": "Anneau des Conseillers",
+      "body": "Anneau en acier brossé aux bords biseautés poli miroir. Trois rainures noires encadrent le loup gravé, symbole de la vigilance et du conseil. L'intérieur porte la gravure « CONSEIL » et le numéro du siège.\nProtocole d'attribution : Remis lors de la prestation de serment du Conseiller, en présence de l'Alpha et du Conseil. Chaque anneau porte le numéro du siège occupé. Il reste attaché au mandat. En cas de fin de mandat, de démission ou de départ, il est restitué à l'Alpha, qui le transmet au successeur.",
+      "src": "m-mxrqbcbionas.jpg",
+      "alt": "",
+      "position": "bottom"
+    },
+    {
+      "id": "blk-mxrqcs5ujyze",
+      "screen": "s-symboles-anneaux",
+      "title": "Anneau des Loups",
+      "body": "Anneau en acier brossé aux bords biseautés, orné du loup gravé et de trois rainures noires. Il est plus sobre que celui des Conseillers : l'intérieur porte la gravure « LOUP » et le numéro de membre.\nProtocole d'attribution : Remis au Novice à l'issue de son intégration (45 jours, prolongation unique de 15 jours), lors de sa prestation de serment et de son admission comme Loup. Il est nominatif et enregistré au registre des anneaux. Il est porté avec fierté, mais jamais prêté ni cédé. En cas de perte, le Loup en informe l'Alpha. En cas de départ, l'anneau est restitué.",
+      "src": "m-mxrqcs5uagfr.jpg",
+      "alt": "",
+      "position": "bottom"
+    },
+    {
+      "id": "blk-mxrqdlk0kzvy",
+      "screen": "s-symboles-anneaux",
+      "title": "Bracelet de Novice",
+      "body": "Bracelet en paracorde noire tressée, solide et sans ornement, fermé par un embout en acier brossé gravé du loup. Il symbolise le début du chemin : le Novice porte le signe de la Meute, mais pas encore l'anneau.\nProtocole d'attribution : Remis à l'entrée en période d'intégration, lors de l'accueil du Novice par son parrain. Il est porté pendant les 45 jours d'intégration (et pendant l'éventuelle prolongation de 15 jours). À l'admission comme Loup, le bracelet est échangé contre l'Anneau des Loups. En cas d'échec ou d'abandon de l'intégration, il est restitué.",
+      "src": "m-mxrqdlk1f1xr.jpg",
+      "alt": "",
+      "position": "bottom"
     }
   ],
   "images": {}
