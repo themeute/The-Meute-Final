@@ -14,9 +14,11 @@ window.MEUTE_CONFIG = {
       "label": "Membre Fondateur 01",
       "role": "membre",
       "tier": "fondateur",
-      "status": "Actif",
+      "status": "Bloqué",
       "num": "01",
-      "annee": "2026"
+      "annee": "2026",
+      "blocked": true,
+      "founder": true
     },
     {
       "code": "TM-2026-8X2L-0002-H",
@@ -117,7 +119,8 @@ window.MEUTE_CONFIG = {
       "integration",
       "docs",
       "lupus",
-      "admin"
+      "admin",
+      "messagerie"
     ],
     "membre": [
       "accueil",
