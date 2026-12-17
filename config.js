@@ -14,10 +14,10 @@ window.MEUTE_CONFIG = {
       "label": "Membre Fondateur 01",
       "role": "membre",
       "tier": "fondateur",
-      "status": "Bloqué",
+      "status": "Actif",
       "num": "01",
       "annee": "2026",
-      "blocked": true,
+      "blocked": false,
       "founder": true
     },
     {
